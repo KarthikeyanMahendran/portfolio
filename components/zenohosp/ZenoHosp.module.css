@@ -34,3 +34,16 @@
     line-height: var(--lh-tight);
   }
 }
+
+.subhead {
+  margin-block: var(--sp-4) var(--sp-5);
+  color: var(--c-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-regular);
+
+  &::before {
+    content: '$ ';
+    color: var(--c-accent);
+  }
+}

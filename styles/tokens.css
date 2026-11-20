@@ -148,6 +148,55 @@
   --dur-enter: 600ms;
   --dur-slow: 1200ms;
 
+  /* ── ZenoHosp product palette ──────────────────────
+   * Mirrored from the live ZenoHosp apps (HMS base.css + Pharmacy base.css) so the
+   * simulation looks like the real product. Light in both site themes, like a screenshot. */
+  --zh-font: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
+  --zh-bg: #f9fafb;
+  --zh-surface: #fff;
+  --zh-border: #e5e7eb;
+  --zh-border-strong: #d1d5db;
+  --zh-text: #111827;
+  --zh-text-2: #374151;
+  --zh-muted: #6b7280;
+  --zh-ink: #0f172a;
+  --zh-black: #000;
+  --zh-lime: #d3f36b;
+  --zh-lime-soft: color-mix(in oklab, var(--zh-lime) 30%, transparent);
+  --zh-success: #047857;
+  --zh-success-bg: #dcfce7;
+  --zh-warning: #b45309;
+  --zh-warning-bg: #fef3c7;
+  --zh-danger: #b91c1c;
+  --zh-danger-bg: #fef2f2;
+  --zh-info: #1d4ed8;
+  --zh-info-bg: #eff6ff;
+  --zh-violet: #6d28d9;
+  --zh-violet-bg: #f5f3ff;
+  --zh-pharmacy: #2563eb;
+  --zh-pharmacy-2: #0ea5e9;
+  --zh-pharmacy-bg: #e0f2fe;
+  --zh-fs-2xs: 0.625rem;
+  --zh-fs-xs: 0.6875rem;
+  --zh-fs-sm: 0.75rem;
+  --zh-fs-md: 0.8125rem;
+  --zh-fs-lg: 0.9375rem;
+  --zh-fs-xl: 1.25rem;
+  --zh-radius-sm: 4px;
+  --zh-radius: 8px;
+  --zh-radius-lg: 12px;
+  --zh-shadow-card:
+    0 1px 3px color-mix(in oklab, #000 5%, transparent),
+    0 10px 20px -5px color-mix(in oklab, #000 8%, transparent);
+  --zh-shadow-float:
+    0 1px 2px color-mix(in oklab, #000 8%, transparent),
+    0 28px 56px -14px color-mix(in oklab, #000 55%, transparent);
+  --zh-shadow-window:
+    0 0 0 1px color-mix(in oklab, #fff 10%, transparent),
+    0 50px 120px -30px color-mix(in oklab, #000 80%, transparent);
+  --zh-glow-a: color-mix(in oklab, var(--zh-lime) 26%, transparent);
+  --zh-glow-b: color-mix(in oklab, var(--zh-pharmacy-2) 22%, transparent);
+
   /* ── Z-index layers ─────────────────────────────── */
   --z-below: -1;
   --z-base: 0;

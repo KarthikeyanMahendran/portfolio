@@ -29,8 +29,8 @@ export default async function Home() {
         <main id="main" tabIndex={-1}>
           <Hero />
           <MetricsBar />
-          <DeployHistory />
           <ZenoHosp />
+          <DeployHistory />
           <Systems />
           <Skills />
           <Achievements />

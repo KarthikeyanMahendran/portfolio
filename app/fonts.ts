@@ -1,3 +1,4 @@
+import { Lexend } from 'next/font/google';
 import localFont from 'next/font/local';
 
 /*
@@ -21,4 +22,12 @@ export const geistMono = localFont({
   display: 'optional',
   adjustFontFallback: 'Arial',
   fallback: ['ui-monospace', 'monospace'],
+});
+
+/** Lexend — the ZenoHosp product font, used only inside the ZenoHosp simulation. */
+export const lexend = Lexend({
+  subsets: ['latin'],
+  variable: '--font-lexend',
+  display: 'swap',
+  preload: false,
 });
