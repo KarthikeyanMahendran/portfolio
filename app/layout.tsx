@@ -5,7 +5,7 @@ import { UiProvider } from '@/components/providers/UiProvider';
 import { profile } from '@/content/profile';
 import { siteUrl } from '@/content/site';
 import { prePaintScript } from '@/lib/prePaint';
-import { geistMono, geistSans, lexend } from './fonts';
+import { geistMono, geistSans, jakarta, lexend } from './fonts';
 import '@/styles/globals.css';
 
 const title = `${profile.name} — Full-Stack Engineer`;
@@ -86,7 +86,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       data-theme="dark"
       data-recruiter="false"
       data-boot="pending"
-      className={`${geistSans.variable} ${geistMono.variable} ${lexend.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${lexend.variable} ${jakarta.variable}`}
       suppressHydrationWarning
     >
       <head>

@@ -47,8 +47,9 @@ components/
   chrome/            navbar, boot sequence, command palette, event stream, cursor, grid
   hero/              scramble name, role cycler, uptime, 3D graph and 2D fallback
   experience/        git-log timeline (GSAP draw)
-  zenohosp/          multi-tenant architecture explorer
-  systems/           bento cards, Inspect sheet, demos/ (Outbreak Radar, Influenzo, ExamGenius)
+  zenohosp/          ZenoHosp live simulation (live/) + multi-tenant architecture explorer
+  showcase/          shared kit for product simulations (useSim reducer hook, stage, floatables)
+  systems/           project showcases, live/ product simulations, Inspect sheet, demos/
   skills/            d3-force canvas dependency graph
   github/            live GitHub panel (ISR, 6h)
   recruiter/         Recruiter Mode: a single static page
@@ -57,6 +58,15 @@ lib/                 event bus, preferences store, hooks, GitHub client, formatt
 styles/tokens.css    every colour, size, radius, shadow, easing and z-index
 styles/globals.css   reset and base typography in @layer
 ```
+
+### Product simulations
+
+Each project runs as a live simulation in its own product UI, using demo data and a pure,
+deterministic reducer (`*Sim.ts`). ZenoHosp, MedCord and Influenzo mirror their real apps'
+design tokens (`--zh-*`, `--mc-*` and `--inf-*` in `styles/tokens.css`) and fonts (Lexend and
+Plus Jakarta Sans). ExamGenius is an illustrative UI (`--eg-*`). A simulation ticks only while
+on screen. Reduced motion and Recruiter Mode show a still snapshot, and each simulation
+mounts only as it nears the viewport.
 
 ### Editing content
 

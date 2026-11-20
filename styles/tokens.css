@@ -127,6 +127,8 @@
   --r-xl: 24px;
   --r-pill: 999px;
   --r-round: 50%;
+  --r-device: 2.75rem;
+  --r-device-inner: 2.25rem;
 
   /* ── Shadows ────────────────────────────────────── */
   --shadow-1:
@@ -176,15 +178,15 @@
   --zh-pharmacy: #2563eb;
   --zh-pharmacy-2: #0ea5e9;
   --zh-pharmacy-bg: #e0f2fe;
-  --zh-fs-2xs: 0.625rem;
-  --zh-fs-xs: 0.6875rem;
-  --zh-fs-sm: 0.75rem;
-  --zh-fs-md: 0.8125rem;
-  --zh-fs-lg: 0.9375rem;
-  --zh-fs-xl: 1.25rem;
-  --zh-radius-sm: 4px;
-  --zh-radius: 8px;
-  --zh-radius-lg: 12px;
+  --app-fs-2xs: 0.625rem;
+  --app-fs-xs: 0.6875rem;
+  --app-fs-sm: 0.75rem;
+  --app-fs-md: 0.8125rem;
+  --app-fs-lg: 0.9375rem;
+  --app-fs-xl: 1.25rem;
+  --app-radius-sm: 4px;
+  --app-radius: 8px;
+  --app-radius-lg: 12px;
   --zh-shadow-card:
     0 1px 3px color-mix(in oklab, #000 5%, transparent),
     0 10px 20px -5px color-mix(in oklab, #000 8%, transparent);
@@ -196,6 +198,90 @@
     0 50px 120px -30px color-mix(in oklab, #000 80%, transparent);
   --zh-glow-a: color-mix(in oklab, var(--zh-lime) 26%, transparent);
   --zh-glow-b: color-mix(in oklab, var(--zh-pharmacy-2) 22%, transparent);
+
+  /* ── MedCord product palette ("Clinical Graphite")
+   * Mirrored from medcord-nexconn/frontend/src/styles/tokens.css. Dark, one cobalt accent. */
+  --mc-font: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
+  --mc-rail: #0f1013;
+  --mc-side: #15161b;
+  --mc-bg: #1a1b21;
+  --mc-surface: #1f2027;
+  --mc-surface-2: #25262e;
+  --mc-surface-3: #2e2f38;
+  --mc-border: color-mix(in oklab, #fff 7%, transparent);
+  --mc-border-strong: color-mix(in oklab, #fff 12%, transparent);
+  --mc-text: #ececf1;
+  --mc-text-2: #c4c6d0;
+  --mc-muted: #8b8e9c;
+  --mc-brand: #4f6bff;
+  --mc-brand-text: #8fa2ff;
+  --mc-brand-soft: color-mix(in oklab, var(--mc-brand) 16%, transparent);
+  --mc-on-brand: #fff;
+  --mc-success: #34c38f;
+  --mc-success-bg: color-mix(in oklab, var(--mc-success) 14%, transparent);
+  --mc-warning: #e8a33d;
+  --mc-warning-bg: color-mix(in oklab, var(--mc-warning) 14%, transparent);
+  --mc-danger: #ef5d6c;
+  --mc-danger-bg: color-mix(in oklab, var(--mc-danger) 14%, transparent);
+  --mc-info: #5aa7f5;
+  --mc-info-bg: color-mix(in oklab, var(--mc-info) 14%, transparent);
+  --mc-cyan: #22d3ee;
+  --mc-shadow-window: 0 0 0 1px var(--mc-border-strong), var(--zh-shadow-window);
+  --mc-glow-a: color-mix(in oklab, var(--mc-brand) 34%, transparent);
+  --mc-glow-b: color-mix(in oklab, var(--mc-cyan) 18%, transparent);
+
+  /* ── Influenzo product palette
+   * Mirrored from Influenzo/frontend/src/styles/tokens.css. Warm cream + burnt orange. */
+  --inf-font: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --inf-bg: #fffbf5;
+  --inf-surface: #fff;
+  --inf-raised: #fff7ec;
+  --inf-text: #1c1917;
+  --inf-muted: #57534e;
+  --inf-border: #e7e5e4;
+  --inf-accent: #c2410c;
+  --inf-accent-dark: #9a3412;
+  --inf-accent-soft: #ffedd5;
+  --inf-on-accent: #fff;
+  --inf-success: #166534;
+  --inf-success-bg: #dcfce7;
+  --inf-paid: #92400e;
+  --inf-paid-bg: #fef3c7;
+  --inf-violet: #5b21b6;
+  --inf-violet-bg: #ede9fe;
+  --inf-teal: #115e59;
+  --inf-teal-bg: #ccfbf1;
+  --inf-bezel: #1c1917;
+  --inf-cuisine-0: linear-gradient(135deg, #fed7aa, #f97316);
+  --inf-cuisine-1: linear-gradient(135deg, #fde68a, #d97706);
+  --inf-cuisine-2: linear-gradient(135deg, #bbf7d0, #15803d);
+  --inf-cuisine-3: linear-gradient(135deg, #99f6e4, #0f766e);
+  --inf-cuisine-4: linear-gradient(135deg, #fecaca, #b91c1c);
+  --inf-cuisine-5: linear-gradient(135deg, #ddd6fe, #6d28d9);
+  --inf-shadow-device:
+    0 0 0 1px color-mix(in oklab, #fff 12%, transparent), var(--zh-shadow-window);
+  --inf-glow-a: color-mix(in oklab, #f97316 26%, transparent);
+  --inf-glow-b: color-mix(in oklab, #fbbf24 16%, transparent);
+
+  /* ── ExamGenius palette (illustrative — the original app isn't public)
+   * Ink navy + highlighter amber, with a LaTeX-serif paper. */
+  --eg-font: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --eg-serif: 'KaTeX_Main', 'Iowan Old Style', georgia, serif;
+  --eg-bg: #f1f5f9;
+  --eg-surface: #fff;
+  --eg-paper: #fffdf7;
+  --eg-border: #e2e8f0;
+  --eg-text: #0f172a;
+  --eg-muted: #64748b;
+  --eg-ink: #1e293b;
+  --eg-amber: #f59e0b;
+  --eg-amber-ink: #92400e;
+  --eg-amber-soft: #fef3c7;
+  --eg-highlight: color-mix(in oklab, var(--eg-amber) 35%, transparent);
+  --eg-success: #15803d;
+  --eg-success-bg: #dcfce7;
+  --eg-glow-a: color-mix(in oklab, var(--eg-amber) 24%, transparent);
+  --eg-glow-b: color-mix(in oklab, #6366f1 20%, transparent);
 
   /* ── Z-index layers ─────────────────────────────── */
   --z-below: -1;

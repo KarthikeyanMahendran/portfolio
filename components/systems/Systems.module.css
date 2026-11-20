@@ -1,21 +1,110 @@
-.bento {
+.list {
   display: grid;
-  gap: var(--sp-4);
+  gap: var(--sp-20);
   padding: 0;
+  container-type: inline-size;
+}
 
-  @media (width >= 56rem) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-auto-rows: minmax(18rem, auto);
+.row {
+  display: grid;
+  gap: var(--sp-6);
+  align-items: center;
+}
+
+@container (width > 64rem) {
+  .row {
+    grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+    gap: var(--sp-12);
+
+    &[data-flip='true'] {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
+
+      .info {
+        order: 2;
+      }
+    }
   }
 }
 
-.cell {
+.info {
   display: grid;
+  gap: var(--sp-4);
+  align-content: start;
+}
 
-  @media (width >= 56rem) {
-    &[data-size='lg'] {
-      grid-column: span 2;
-      grid-row: span 2;
-    }
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  color: var(--c-text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.title {
+  display: grid;
+  gap: var(--sp-1);
+  font-size: var(--fs-3xl);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-tight);
+}
+
+.tagline {
+  color: var(--c-text-faint);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--tracking-snug);
+  line-height: var(--lh-snug);
+}
+
+.summary {
+  color: var(--c-text-muted);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3) var(--sp-4);
+
+  div {
+    display: flex;
+    flex-direction: column-reverse;
+    padding-block-start: var(--sp-2);
+    border-block-start: var(--hairline) solid var(--c-border);
+  }
+
+  dt {
+    color: var(--c-text-faint);
+    font-size: var(--fs-xs);
+  }
+
+  dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--fs-lg);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  div[data-text='true'] dd {
+    font-family: var(--font-sans);
+    font-size: var(--fs-md);
+    font-weight: var(--fw-medium);
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+/* Reserve the simulation's footprint before it mounts (no layout shift) */
+.live {
+  min-inline-size: 0;
+  min-block-size: 38rem;
+
+  &[data-project='influenzo'] {
+    min-block-size: 50rem;
   }
 }

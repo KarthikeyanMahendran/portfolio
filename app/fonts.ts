@@ -1,4 +1,4 @@
-import { Lexend } from 'next/font/google';
+import { Lexend, Plus_Jakarta_Sans } from 'next/font/google';
 import localFont from 'next/font/local';
 
 /*
@@ -28,6 +28,14 @@ export const geistMono = localFont({
 export const lexend = Lexend({
   subsets: ['latin'],
   variable: '--font-lexend',
+  display: 'swap',
+  preload: false,
+});
+
+/** Plus Jakarta Sans — the Influenzo product font, used only in its simulation. */
+export const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  variable: '--font-jakarta',
   display: 'swap',
   preload: false,
 });
