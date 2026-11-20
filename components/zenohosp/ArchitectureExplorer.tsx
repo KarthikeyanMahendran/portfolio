@@ -1,12 +1,17 @@
 'use client';
 
-import { useId, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import { zenohosp } from '@/content/zenohosp';
 import type { SwitchableTenant, TenantId } from '@/content/zenohosp';
 import { emit } from '@/lib/events';
-import { usePrefersReducedMotion } from '@/lib/hooks';
+import { useInView, usePrefersReducedMotion } from '@/lib/hooks';
 import { usePrefs } from '@/lib/prefs';
 import styles from './ArchitectureExplorer.module.css';
+
+/** Auto-tour: time per module (keep in sync with the progress bar in the CSS). */
+const STEP_MS = 2800;
+/** After a manual pick, wait this long before the tour resumes. */
+const MANUAL_HOLD_MS = 10000;
 
 const W = 1000;
 const H = 560;
@@ -67,18 +72,58 @@ export function ArchitectureExplorer() {
   const tenantLabel = zenohosp.tenants.find((t) => t.id === tenant)?.label ?? '';
   const d = useMemo(() => flowPath(tenant, moduleId), [tenant, moduleId]);
 
+  // Auto-tour: walk through every module, then switch tenant, while on screen.
+  const [shellRef, inView] = useInView<HTMLDivElement>({ once: false, threshold: 0.3 });
+  const [hovering, setHovering] = useState(false);
+  const [tourOn, setTourOn] = useState(true);
+  const [manualAt, setManualAt] = useState(0);
+  const [held, setHeld] = useState(false);
+  const running = animate && tourOn && inView && !hovering && !held;
+
+  // A manual pick holds the tour, then it picks up from there
+  useEffect(() => {
+    if (!manualAt) return;
+    setHeld(true);
+    const id = setTimeout(() => setHeld(false), MANUAL_HOLD_MS);
+    return () => clearTimeout(id);
+  }, [manualAt]);
+
+  useEffect(() => {
+    if (!running) return;
+    const id = setTimeout(() => {
+      const mods = zenohosp.modules;
+      const i = mods.findIndex((m) => m.id === moduleId);
+      const next = mods[(i + 1) % mods.length];
+      if (!next) return;
+      if (i === mods.length - 1) setTenant((t) => (t === 'a' ? 'b' : 'a'));
+      setModuleId(next.id);
+      emit('zenohosp.trace', next.id);
+    }, STEP_MS);
+    return () => clearTimeout(id);
+  }, [running, moduleId]);
+
   const select = (id: string) => {
     setModuleId(id);
+    setManualAt(Date.now());
     emit('zenohosp.module', id);
   };
   const switchTenant = (id: SwitchableTenant) => {
     setTenant(id);
+    setManualAt(Date.now());
     emit('zenohosp.tenant', id);
   };
 
   return (
-    <div className={styles.shell}>
-      <div className={styles.explorer}>
+    <div className={styles.shell} ref={shellRef}>
+      <div
+        className={styles.explorer}
+        onPointerEnter={() => setHovering(true)}
+        onPointerLeave={() => setHovering(false)}
+        onFocus={() => setHovering(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHovering(false);
+        }}
+      >
         <div className={styles.stage}>
           <div className={styles.toolbar}>
             <fieldset className={styles.segment}>
@@ -259,10 +304,27 @@ export function ArchitectureExplorer() {
           <p className={styles.isolation}>{zenohosp.isolationNote}</p>
 
           <div className={styles.modulePicker}>
-            <p className={styles.panelKicker} id="zh-modules">
-              inspect a module
-            </p>
-            <div className={styles.moduleGrid} role="group" aria-labelledby="zh-modules">
+            <div className={styles.pickerHead}>
+              <p className={styles.panelKicker} id="zh-modules">
+                inspect a module
+              </p>
+              {animate ? (
+                <button
+                  type="button"
+                  className={styles.tourToggle}
+                  aria-pressed={!tourOn}
+                  onClick={() => setTourOn((on) => !on)}
+                >
+                  {tourOn ? 'Pause tour' : 'Play tour'}
+                </button>
+              ) : null}
+            </div>
+            <div
+              className={styles.moduleGrid}
+              role="group"
+              aria-labelledby="zh-modules"
+              data-running={running}
+            >
               {zenohosp.modules.map((m) => (
                 <button
                   key={m.id}
