@@ -34,7 +34,7 @@ export function Hero() {
 
           <h1 id="hero-title" className={styles.name}>
             <ScrambleText text={profile.firstName} className={styles.line} />
-            <ScrambleText text="Mahendran" className={styles.line} delay={120} />
+            <ScrambleText text="Mahendran" className={styles.line} delay={350} duration={1500} />
           </h1>
 
           <p className={styles.headline}>

@@ -62,6 +62,15 @@
   white-space: nowrap;
   font-variant-ligatures: none;
 
+  /* Letters still decoding: dimmed accent, fade to the final colour as they lock in */
+  [data-state] {
+    transition: color var(--dur-standard) var(--ease-out-expo);
+  }
+
+  [data-state='scramble'] {
+    color: color-mix(in oklab, var(--c-accent) 70%, transparent);
+  }
+
   &:last-child {
     color: var(--c-text-muted);
   }
