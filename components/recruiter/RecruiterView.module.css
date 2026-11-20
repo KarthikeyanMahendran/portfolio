@@ -1,0 +1,140 @@
+.page {
+  display: grid;
+  gap: var(--sp-10);
+  max-inline-size: var(--container-narrow);
+  margin-inline: auto;
+  padding: calc(var(--nav-h) + var(--sp-10)) var(--gutter) var(--sp-16);
+  outline: none;
+}
+
+.header {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.badge {
+  justify-self: start;
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-pill);
+  background-color: var(--c-accent-soft);
+  color: var(--c-accent);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+}
+
+.name {
+  font-size: var(--fs-3xl);
+  letter-spacing: var(--tracking-tight);
+}
+
+.role {
+  color: var(--c-accent);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+
+.summary {
+  color: var(--c-text-muted);
+}
+
+.contactRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+  font-size: var(--fs-sm);
+}
+
+.download {
+  font-weight: var(--fw-semibold);
+  color: var(--c-accent);
+}
+
+.block {
+  display: grid;
+  gap: var(--sp-4);
+  padding-block-start: var(--sp-6);
+  border-block-start: var(--hairline) solid var(--c-border);
+  scroll-margin-top: var(--nav-h);
+
+  h2 {
+    color: var(--c-text-faint);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-medium);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+  }
+}
+
+.item {
+  display: grid;
+  gap: var(--sp-2);
+
+  ul {
+    display: grid;
+    gap: var(--sp-1);
+    padding-inline-start: var(--sp-5);
+    color: var(--c-text-muted);
+    font-size: var(--fs-sm);
+  }
+}
+
+.itemHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-4);
+
+  h3 {
+    font-size: var(--fs-md);
+  }
+
+  p {
+    color: var(--c-text-faint);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+  }
+}
+
+.award {
+  color: var(--c-warn);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.skills {
+  display: grid;
+  gap: var(--sp-2);
+
+  div {
+    display: grid;
+    gap: var(--sp-0-5);
+
+    @media (width >= 40rem) {
+      grid-template-columns: 11rem 1fr;
+    }
+  }
+
+  dt {
+    color: var(--c-text-faint);
+    font-size: var(--fs-sm);
+  }
+
+  dd {
+    margin: 0;
+    font-size: var(--fs-sm);
+  }
+}
+
+.columns {
+  columns: 2 16rem;
+  gap: var(--sp-6);
+  padding-inline-start: var(--sp-5);
+  color: var(--c-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.muted {
+  color: var(--c-text-muted);
+  font-size: var(--fs-sm);
+}

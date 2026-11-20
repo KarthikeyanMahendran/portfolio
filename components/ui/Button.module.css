@@ -1,0 +1,108 @@
+.button {
+  --btn-bg: var(--c-surface-2);
+  --btn-fg: var(--c-text);
+  --btn-border: var(--c-border-strong);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-block-size: var(--sp-10);
+  padding-inline: var(--sp-4);
+  border: var(--hairline) solid var(--btn-border);
+  border-radius: var(--r-md);
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+  white-space: nowrap;
+  isolation: isolate;
+  transition:
+    background-color var(--dur-micro) var(--ease-out-expo),
+    border-color var(--dur-micro) var(--ease-out-expo),
+    transform var(--dur-micro) var(--ease-out-expo);
+
+  &:hover {
+    --btn-bg: var(--c-surface-3);
+
+    color: var(--btn-fg);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &[data-variant='primary'] {
+    --btn-bg: var(--c-accent);
+    --btn-fg: var(--c-accent-ink);
+    --btn-border: transparent;
+
+    /* Animated conic border, driven by the registered --spot-angle property */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: calc(var(--hairline) * -2);
+      z-index: var(--z-below);
+      border-radius: inherit;
+      background: conic-gradient(
+        from var(--spot-angle),
+        transparent 0 60%,
+        var(--c-accent-glow) 80%,
+        var(--c-text) 90%,
+        transparent 100%
+      );
+      opacity: 0;
+      transition: opacity var(--dur-standard) var(--ease-out-expo);
+    }
+
+    &:hover {
+      --btn-bg: color-mix(in oklab, var(--c-accent) 88%, var(--c-text));
+    }
+
+    &:hover::before {
+      opacity: 1;
+      animation: spin 2.4s linear infinite;
+    }
+  }
+
+  &[data-variant='ghost'] {
+    --btn-bg: transparent;
+    --btn-border: transparent;
+
+    color: var(--c-text-muted);
+
+    &:hover {
+      --btn-bg: var(--c-surface-2);
+
+      color: var(--c-text);
+    }
+  }
+
+  &[data-size='sm'] {
+    min-block-size: var(--sp-8);
+    padding-inline: var(--sp-3);
+    font-size: var(--fs-xs);
+  }
+}
+
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-0-5);
+  padding: 0 var(--sp-1-5);
+  border: var(--hairline) solid var(--c-border-strong);
+  border-radius: var(--r-xs);
+  background-color: var(--c-surface-1);
+  color: var(--c-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  line-height: var(--lh-body);
+}
+
+@keyframes spin {
+  to {
+    --spot-angle: 360deg;
+  }
+}

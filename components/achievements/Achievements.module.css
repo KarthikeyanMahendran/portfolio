@@ -1,0 +1,134 @@
+.shelf {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(13rem, 1fr);
+  gap: var(--sp-3);
+  padding: 0 0 var(--sp-4);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-border-strong) transparent;
+}
+
+.trophy {
+  --tc: var(--c-accent);
+
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--sp-1);
+  min-block-size: 9.5rem;
+  padding: var(--sp-5);
+  border: var(--hairline) solid var(--c-border);
+  border-radius: var(--r-lg);
+  background:
+    linear-gradient(160deg, color-mix(in oklab, var(--tc) 8%, transparent), transparent 55%),
+    var(--c-surface-1);
+  overflow: hidden;
+  scroll-snap-align: start;
+  transition:
+    border-color var(--dur-standard) var(--ease-out-expo),
+    transform var(--dur-standard) var(--ease-out-expo);
+
+  &[data-kind='badge'] {
+    --tc: var(--c-tenant-b);
+  }
+
+  &[data-kind='milestone'] {
+    --tc: var(--c-warn);
+  }
+
+  &[data-kind='community'] {
+    --tc: var(--c-ok);
+  }
+
+  /* Shine sweep, animated through the registered --shine-x property */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent calc(var(--shine-x) - 12%),
+      var(--c-shine) var(--shine-x),
+      transparent calc(var(--shine-x) + 12%)
+    );
+    pointer-events: none;
+  }
+
+  &:hover {
+    border-color: color-mix(in oklab, var(--tc) 50%, var(--c-border));
+    transform: translateY(-2px);
+  }
+
+  &:hover::after {
+    animation: shine 900ms var(--ease-out-expo) forwards;
+  }
+}
+
+.glyph {
+  margin-block-end: var(--sp-4);
+  color: var(--tc);
+  font-size: var(--fs-lg);
+}
+
+.detail {
+  color: var(--tc);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-mono);
+}
+
+.title {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-snug);
+}
+
+.certs {
+  display: grid;
+  gap: var(--sp-3);
+  margin-block-start: var(--sp-10);
+}
+
+.certTitle {
+  color: var(--c-text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.certList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 0 var(--sp-6);
+  padding: 0;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    padding-block: var(--sp-2-5);
+    border-block-end: var(--hairline) solid var(--c-border);
+    font-size: var(--fs-sm);
+  }
+}
+
+.issuer {
+  color: var(--c-text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+@keyframes shine {
+  from {
+    --shine-x: -60%;
+  }
+
+  to {
+    --shine-x: 160%;
+  }
+}

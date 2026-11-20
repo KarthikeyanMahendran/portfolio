@@ -1,0 +1,206 @@
+/*
+ * Design tokens — the single source of every colour, size, radius, shadow,
+ * easing curve and z-index used in the app. Components reference these only.
+ */
+
+@property --spot-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --shine-x {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: -60%;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* ── Colour: surfaces ───────────────────────────── */
+  --c-bg: #0a0a0b;
+  --c-surface-1: #111113;
+  --c-surface-2: #17171a;
+  --c-surface-3: #1e1e22;
+  --c-border: #26262b;
+  --c-border-strong: #34343b;
+
+  /* ── Colour: text ───────────────────────────────── */
+  --c-text: #ededef;
+  --c-text-muted: #a0a0a8;
+  --c-text-faint: #8a8a93;
+
+  /* ── Colour: accent + status ────────────────────── */
+  --c-accent: #2de2c6;
+  --c-accent-ink: #04201c;
+  --c-accent-soft: color-mix(in oklab, var(--c-accent) 14%, transparent);
+  --c-accent-glow: color-mix(in oklab, var(--c-accent) 38%, transparent);
+  --c-ok: #3dd68c;
+  --c-ok-soft: color-mix(in oklab, var(--c-ok) 14%, transparent);
+  --c-warn: #f5a524;
+  --c-warn-soft: color-mix(in oklab, var(--c-warn) 14%, transparent);
+  --c-danger: #f87171;
+  --c-danger-soft: color-mix(in oklab, var(--c-danger) 16%, transparent);
+  --c-diff-add: var(--c-ok);
+  --c-tenant-a: var(--c-accent);
+  --c-tenant-b: #a78bfa;
+  --c-tenant-c: #f5a524;
+
+  /* ── Colour: effects ────────────────────────────── */
+  --c-grid-line: color-mix(in oklab, var(--c-text) 5%, transparent);
+  --c-grid-line-lit: color-mix(in oklab, var(--c-accent) 22%, transparent);
+  --c-overlay: color-mix(in oklab, var(--c-bg) 78%, transparent);
+  --c-glass: color-mix(in oklab, var(--c-surface-1) 72%, transparent);
+  --c-shine: color-mix(in oklab, var(--c-text) 12%, transparent);
+  --c-scrim: color-mix(in oklab, #000 60%, transparent);
+  --c-heat-0: var(--c-surface-3);
+  --c-heat-1: color-mix(in oklab, var(--c-accent) 25%, var(--c-surface-3));
+  --c-heat-2: color-mix(in oklab, var(--c-accent) 50%, var(--c-surface-3));
+  --c-heat-3: color-mix(in oklab, var(--c-accent) 75%, var(--c-surface-3));
+  --c-heat-4: var(--c-accent);
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  --noise-opacity: 0.045;
+
+  /* ── Type ───────────────────────────────────────── */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, 'SFMono-Regular', menlo, monospace;
+  --fs-root: 100%;
+  --fs-code: 0.92em;
+  --fs-2xs: 0.6875rem;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem);
+  --fs-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --fs-2xl: clamp(1.625rem, 1.3rem + 1.4vw, 2.5rem);
+  --fs-3xl: clamp(2rem, 1.4rem + 2.6vw, 3.75rem);
+  --fs-display: clamp(2.75rem, 1.2rem + 7vw, 7.5rem);
+  --fs-metric: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+  --lh-tight: 1;
+  --lh-snug: 1.2;
+  --lh-body: 1.6;
+  --tracking-tight: -0.035em;
+  --tracking-snug: -0.02em;
+  --tracking-mono: 0.02em;
+  --tracking-caps: 0.08em;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ── Spacing (4px base) ─────────────────────────── */
+  --sp-px: 1px;
+  --sp-0-5: 0.125rem;
+  --sp-1: 0.25rem;
+  --sp-1-5: 0.375rem;
+  --sp-2: 0.5rem;
+  --sp-2-5: 0.625rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-4-5: 1.125rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-10: 2.5rem;
+  --sp-12: 3rem;
+  --sp-16: 4rem;
+  --sp-20: 5rem;
+  --sp-24: 6rem;
+  --sp-section: clamp(4.5rem, 3rem + 6vw, 9rem);
+
+  /* ── Layout ─────────────────────────────────────── */
+  --container: 76rem;
+  --container-narrow: 52rem;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+  --nav-h: 3.5rem;
+  --eventbar-h: 2rem;
+  --measure: 62ch;
+  --hairline: 1px;
+  --ring-w: 2px;
+
+  /* ── Radii ──────────────────────────────────────── */
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-pill: 999px;
+  --r-round: 50%;
+
+  /* ── Shadows ────────────────────────────────────── */
+  --shadow-1:
+    0 1px 0 color-mix(in oklab, var(--c-text) 4%, transparent) inset,
+    0 1px 2px color-mix(in oklab, #000 40%, transparent);
+  --shadow-2:
+    0 1px 0 color-mix(in oklab, var(--c-text) 5%, transparent) inset,
+    0 8px 24px -8px color-mix(in oklab, #000 60%, transparent);
+  --shadow-3:
+    0 1px 0 color-mix(in oklab, var(--c-text) 6%, transparent) inset,
+    0 24px 64px -16px color-mix(in oklab, #000 75%, transparent);
+  --shadow-glow: 0 0 0 1px var(--c-accent-soft), 0 0 32px -4px var(--c-accent-glow);
+
+  /* ── Motion ─────────────────────────────────────── */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 200ms;
+  --dur-standard: 350ms;
+  --dur-enter: 600ms;
+  --dur-slow: 1200ms;
+
+  /* ── Z-index layers ─────────────────────────────── */
+  --z-below: -1;
+  --z-base: 0;
+  --z-raised: 1;
+  --z-sticky: 50;
+  --z-eventbar: 60;
+  --z-sheet: 80;
+  --z-palette: 90;
+  --z-toast: 95;
+  --z-boot: 100;
+  --z-cursor: 110;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --c-bg: #fafafa;
+  --c-surface-1: #fff;
+  --c-surface-2: #f4f4f5;
+  --c-surface-3: #ebebee;
+  --c-border: #e4e4e7;
+  --c-border-strong: #d1d1d6;
+  --c-text: #0a0a0b;
+  --c-text-muted: #52525b;
+  --c-text-faint: #63636c;
+  --c-accent: #0b7f6e;
+  --c-accent-ink: #fff;
+  --c-ok: #15803d;
+  --c-warn: #a15c00;
+  --c-danger: #b91c1c;
+  --c-tenant-b: #6d28d9;
+  --c-tenant-c: #a15c00;
+  --c-grid-line: color-mix(in oklab, var(--c-text) 6%, transparent);
+  --c-grid-line-lit: color-mix(in oklab, var(--c-accent) 28%, transparent);
+  --c-scrim: color-mix(in oklab, #000 30%, transparent);
+  --noise-opacity: 0.03;
+  --shadow-1: 0 1px 2px color-mix(in oklab, #000 8%, transparent);
+  --shadow-2: 0 8px 24px -8px color-mix(in oklab, #000 18%, transparent);
+  --shadow-3: 0 24px 64px -16px color-mix(in oklab, #000 28%, transparent);
+}
+
+:root[data-recruiter='true'] {
+  --dur-micro: 0ms;
+  --dur-standard: 0ms;
+  --dur-enter: 0ms;
+  --dur-slow: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-micro: 0ms;
+    --dur-standard: 0ms;
+    --dur-enter: 0ms;
+    --dur-slow: 0ms;
+  }
+}

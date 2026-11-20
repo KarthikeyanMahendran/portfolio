@@ -1,0 +1,80 @@
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-boot);
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+  background-color: var(--c-bg);
+  transition:
+    opacity var(--dur-enter) var(--ease-out-expo),
+    filter var(--dur-enter) var(--ease-out-expo),
+    transform var(--dur-enter) var(--ease-out-expo);
+
+  /* Safety net: never block the page, even if JS fails to run. */
+  animation: autoHide 0s linear 2.6s forwards;
+
+  &[data-leaving='true'] {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(1.02);
+    pointer-events: none;
+  }
+
+  :root[data-boot='done'] & {
+    display: none;
+  }
+}
+
+.terminal {
+  inline-size: min(100%, 30rem);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+}
+
+.prompt {
+  color: var(--c-text-faint);
+  margin-block-end: var(--sp-3);
+}
+
+.log {
+  display: grid;
+  gap: var(--sp-1);
+  padding: 0;
+  min-block-size: calc(4 * 1em * var(--lh-body) + 3 * var(--sp-1));
+}
+
+.line {
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity var(--dur-micro) var(--ease-out-expo),
+    transform var(--dur-micro) var(--ease-out-expo);
+
+  &[data-visible='true'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  &:last-child {
+    color: var(--c-text);
+  }
+}
+
+.ok {
+  color: var(--c-ok);
+}
+
+.hint {
+  margin-block-start: var(--sp-6);
+  font-size: var(--fs-2xs);
+  color: var(--c-text-faint);
+}
+
+@keyframes autoHide {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}

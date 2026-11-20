@@ -1,0 +1,133 @@
+.radar {
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border: var(--hairline) solid var(--c-border);
+  border-radius: var(--r-lg);
+  background-color: var(--c-bg);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+}
+
+.bar,
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.badge {
+  padding: 0 var(--sp-2);
+  border: var(--hairline) dashed var(--c-warn);
+  border-radius: var(--r-pill);
+  color: var(--c-warn);
+}
+
+.clock {
+  color: var(--c-text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.map {
+  inline-size: 100%;
+  max-block-size: 22rem;
+}
+
+.district {
+  polygon {
+    fill: var(--c-surface-1);
+    stroke: var(--c-border);
+    stroke-width: 1;
+    transition: fill var(--dur-standard) var(--ease-out-expo);
+  }
+
+  &[data-level='1'] polygon {
+    fill: color-mix(in oklab, var(--c-accent) 6%, var(--c-surface-1));
+  }
+
+  &[data-level='2'] polygon,
+  &[data-level='3'] polygon {
+    fill: color-mix(in oklab, var(--c-accent) 12%, var(--c-surface-1));
+  }
+
+  &[data-alert='true'] polygon {
+    fill: var(--c-danger-soft);
+    stroke: var(--c-danger);
+  }
+}
+
+.dLabel {
+  fill: var(--c-text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+}
+
+.ring {
+  fill: none;
+  stroke: var(--c-danger);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+}
+
+.case {
+  fill: var(--c-accent);
+  transition: fill var(--dur-standard) var(--ease-out-expo);
+  animation: drop var(--dur-standard) var(--ease-out-expo);
+  transform-box: fill-box;
+  transform-origin: center;
+
+  &[data-age='mid'] {
+    opacity: 0.7;
+  }
+
+  &[data-age='old'] {
+    opacity: 0.4;
+  }
+
+  &[data-clustered='true'] {
+    fill: var(--c-danger);
+  }
+}
+
+.play {
+  min-inline-size: 4.5rem;
+  padding: var(--sp-1) var(--sp-3);
+  border: var(--hairline) solid var(--c-border-strong);
+  border-radius: var(--r-sm);
+  color: var(--c-text);
+
+  &:hover {
+    background-color: var(--c-surface-2);
+  }
+}
+
+.scrub {
+  flex: 1;
+  display: flex;
+
+  input {
+    inline-size: 100%;
+    accent-color: var(--c-accent);
+  }
+}
+
+.alerts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  min-block-size: calc(1em * var(--lh-body));
+  color: var(--c-text-faint);
+}
+
+.alert {
+  color: var(--c-danger);
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}

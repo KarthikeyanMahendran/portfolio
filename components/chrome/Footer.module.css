@@ -1,0 +1,21 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-6);
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: var(--sp-8) var(--gutter) var(--sp-10);
+  border-block-start: var(--hairline) solid var(--c-border);
+  color: var(--c-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.ok {
+  color: var(--c-ok);
+}
+
+.dim {
+  color: var(--c-text-faint);
+}

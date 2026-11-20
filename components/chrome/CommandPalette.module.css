@@ -1,0 +1,132 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-palette);
+  background-color: var(--c-scrim);
+  backdrop-filter: blur(4px);
+  animation: fade var(--dur-micro) var(--ease-out-expo);
+}
+
+.content {
+  position: fixed;
+  inset-block-start: 14vh;
+  inset-inline-start: 50%;
+  z-index: var(--z-palette);
+  inline-size: min(calc(100vw - var(--gutter) * 2), 40rem);
+  translate: -50% 0;
+  border: var(--hairline) solid var(--c-border-strong);
+  border-radius: var(--r-lg);
+  background-color: var(--c-surface-1);
+  box-shadow: var(--shadow-3);
+  overflow: hidden;
+  animation: pop var(--dur-standard) var(--ease-out-expo);
+}
+
+.root {
+  display: grid;
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-block-end: var(--hairline) solid var(--c-border);
+}
+
+.promptGlyph {
+  font-family: var(--font-mono);
+  color: var(--c-accent);
+}
+
+.input {
+  flex: 1;
+  min-inline-size: 0;
+  padding-block: var(--sp-2);
+  border: 0;
+  background: none;
+  font-size: var(--fs-md);
+  outline: none;
+
+  &::placeholder {
+    color: var(--c-text-faint);
+  }
+}
+
+.esc {
+  padding: 0 var(--sp-1-5);
+  border: var(--hairline) solid var(--c-border-strong);
+  border-radius: var(--r-xs);
+  color: var(--c-text-faint);
+  font-size: var(--fs-2xs);
+}
+
+.list {
+  max-block-size: min(60vh, 26rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--sp-2);
+  scroll-padding-block: var(--sp-2);
+}
+
+.empty {
+  padding: var(--sp-6);
+  text-align: center;
+  color: var(--c-text-faint);
+  font-size: var(--fs-sm);
+}
+
+.group {
+  & [cmdk-group-heading] {
+    padding: var(--sp-2) var(--sp-2) var(--sp-1);
+    color: var(--c-text-faint);
+    font-family: var(--font-mono);
+    font-size: var(--fs-2xs);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+  }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+  cursor: pointer;
+
+  &[data-selected='true'] {
+    background-color: var(--c-surface-3);
+    color: var(--c-text);
+  }
+}
+
+.hint {
+  overflow: hidden;
+  color: var(--c-text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sudo {
+  font-family: var(--font-mono);
+  color: var(--c-accent);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.98;
+  }
+}

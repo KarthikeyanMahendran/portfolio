@@ -1,0 +1,46 @@
+.root {
+  --cell: var(--sp-16);
+
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-below);
+  pointer-events: none;
+
+  :root[data-recruiter='true'] & {
+    display: none;
+  }
+}
+
+.grid,
+.lit {
+  position: absolute;
+  inset: 0;
+  background-size: var(--cell) var(--cell);
+  background-position: center top;
+}
+
+.grid {
+  background-image:
+    linear-gradient(to right, var(--c-grid-line) var(--hairline), transparent var(--hairline)),
+    linear-gradient(to bottom, var(--c-grid-line) var(--hairline), transparent var(--hairline));
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, var(--c-text) 30%, transparent 100%);
+}
+
+.lit {
+  --mx: 50vw;
+  --my: -40vh;
+
+  display: none;
+  background-image:
+    linear-gradient(to right, var(--c-grid-line-lit) var(--hairline), transparent var(--hairline)),
+    linear-gradient(to bottom, var(--c-grid-line-lit) var(--hairline), transparent var(--hairline));
+  mask-image: radial-gradient(
+    circle 18rem at var(--mx) var(--my),
+    var(--c-text) 0%,
+    transparent 100%
+  );
+
+  &[data-enabled='true'] {
+    display: block;
+  }
+}

@@ -1,0 +1,100 @@
+# karthikeyan.os
+
+The portfolio of **Karthikeyan Mahendran**, built to feel like a running production system.
+Sections are services with status pills, version tags and live latency probes. Experience reads
+as a deployment history and skills as a dependency graph. A Kafka-style event stream logs what
+the visitor does.
+
+**Stack:** Next.js 15 (App Router) · TypeScript (strict) · hand-written CSS Modules + design
+tokens · Framer Motion · GSAP ScrollTrigger · Lenis · React Three Fiber · d3-force · cmdk ·
+KaTeX · Resend · Vercel Analytics.
+
+## Quick start
+
+```bash
+npm install
+cp .env.example .env.local   # every variable is optional
+npm run dev                  # http://localhost:3000
+```
+
+| Script             | What it does                                      |
+| ------------------ | ------------------------------------------------- |
+| `npm run dev`      | Dev server (Turbopack)                            |
+| `npm run build`    | Production build                                  |
+| `npm start`        | Serve the production build                        |
+| `npm run check`    | Typecheck, ESLint, Stylelint and a Prettier check |
+| `npm run lint:css` | Stylelint: tokens only, no hard-coded colours     |
+| `npm run format`   | Prettier write                                    |
+
+## Environment variables
+
+| Variable               | Required    | Purpose                                                                                                                                                                                                    |
+| ---------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical URL for metadata, the sitemap and the OG image. Falls back to Vercel's production URL.                                                                                                           |
+| `RESEND_API_KEY`       | No          | Enables the contact form. Without it, the form opens a pre-filled `mailto:`.                                                                                                                               |
+| `CONTACT_TO_EMAIL`     | No          | Inbox for contact messages. Defaults to the email in `content/profile.ts`.                                                                                                                                 |
+| `CONTACT_FROM_EMAIL`   | No          | Verified Resend sender, e.g. `Portfolio <hello@your-domain.com>`.                                                                                                                                          |
+| `GITHUB_TOKEN`         | No          | A fine-grained token with public read access. Raises rate limits and enables the full-year contribution calendar and pinned repos. Without it, the panel uses public events from roughly the last 90 days. |
+
+## Project structure
+
+```
+app/                 layout (fonts, metadata, JSON-LD), page, OG image, sitemap, robots
+  actions/contact.ts server action (Resend, with mailto fallback)
+  fonts.ts           self-hosted Geist with metric-matched fallbacks
+content/             ALL copy and data, typed (profile, experience, projects, skills…)
+components/
+  chrome/            navbar, boot sequence, command palette, event stream, cursor, grid
+  hero/              scramble name, role cycler, uptime, 3D graph and 2D fallback
+  experience/        git-log timeline (GSAP draw)
+  zenohosp/          multi-tenant architecture explorer
+  systems/           bento cards, Inspect sheet, demos/ (Outbreak Radar, Influenzo, ExamGenius)
+  skills/            d3-force canvas dependency graph
+  github/            live GitHub panel (ISR, 6h)
+  recruiter/         Recruiter Mode: a single static page
+  ui/                Section, StatusPill, Chip, Button, Tabs, Diagram
+lib/                 event bus, preferences store, hooks, GitHub client, formatting
+styles/tokens.css    every colour, size, radius, shadow, easing and z-index
+styles/globals.css   reset and base typography in @layer
+```
+
+### Editing content
+
+Every word on the site lives in `content/*.ts`. Components never hard-code copy. To add a
+project, append to `content/projects.ts`. The card, Inspect sheet, command palette and
+Recruiter Mode all pick it up automatically.
+
+### Styling rules (enforced)
+
+- No Tailwind and no inline `style={{}}`. ESLint's `react/forbid-dom-props` enforces this.
+  The only exceptions are runtime animation values that JS sets on elements, and
+  `app/opengraph-image.tsx`, because Satori requires inline styles.
+- Never write a colour, z-index, radius, shadow, font size or font family in a component.
+  Use a token from `styles/tokens.css`. Stylelint enforces this.
+
+## Performance and accessibility
+
+- The heavy pieces are code-split and load only when needed:
+  - **3D graph:** desktop only, loaded when the browser is idle.
+  - **Skills graph, demos, GSAP, Lenis, palette and sheet:** loaded on view or on first use.
+- **Mobile, reduced motion or no WebGL:** a lightweight SVG graph replaces the 3D one.
+- **`prefers-reduced-motion`:** no boot sequence, no Lenis, no custom cursor, no WebGL, and the
+  counters show their final values.
+- **Recruiter Mode:** stored in `localStorage` and applied before first paint, so nothing
+  flashes. It never loads three.js, GSAP or Lenis.
+- **Fonts:** self-hosted with `display: optional` and metric-matched fallbacks, so CLS is 0.
+- **Text alternatives:** every canvas and SVG visualisation has one. Native `<dialog>` handles
+  focus trapping, and the tabs follow the WAI-ARIA pattern.
+
+## Deploy on Vercel
+
+1. Push this repo to GitHub.
+2. Go to [vercel.com/new](https://vercel.com/new) and import the repo. The framework is
+   detected automatically. Keep the defaults: `npm run build`, Node 20+.
+3. Under **Settings → Environment Variables**, add `NEXT_PUBLIC_SITE_URL` and, optionally,
+   `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` and `GITHUB_TOKEN`.
+4. Under **Analytics**, enable Web Analytics. The `<Analytics />` component only loads on Vercel.
+5. Optional: add a custom domain under **Settings → Domains**, then update
+   `NEXT_PUBLIC_SITE_URL` and redeploy.
+6. Resend: verify your domain in Resend before using it in `CONTACT_FROM_EMAIL`. Until then,
+   `onboarding@resend.dev` only delivers to your own Resend account email.

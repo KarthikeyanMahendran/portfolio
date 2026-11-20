@@ -1,0 +1,21 @@
+.bento {
+  display: grid;
+  gap: var(--sp-4);
+  padding: 0;
+
+  @media (width >= 56rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: minmax(18rem, auto);
+  }
+}
+
+.cell {
+  display: grid;
+
+  @media (width >= 56rem) {
+    &[data-size='lg'] {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+  }
+}

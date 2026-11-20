@@ -1,0 +1,71 @@
+.figure {
+  display: grid;
+  gap: var(--sp-3);
+  overflow-x: auto;
+}
+
+.svg {
+  inline-size: 100%;
+  min-inline-size: 36rem;
+  block-size: auto;
+}
+
+.edge {
+  fill: none;
+  stroke: var(--c-border-strong);
+  stroke-width: 1.25;
+}
+
+.arrow {
+  fill: var(--c-border-strong);
+}
+
+.edgeLabel {
+  fill: var(--c-text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+}
+
+.node {
+  --nc: var(--c-text-faint);
+
+  rect {
+    fill: var(--c-surface-2);
+    stroke: color-mix(in oklab, var(--nc) 60%, var(--c-border));
+    stroke-width: 1;
+  }
+
+  &[data-kind='client'] {
+    --nc: var(--c-tenant-b);
+  }
+
+  &[data-kind='service'] {
+    --nc: var(--c-accent);
+  }
+
+  &[data-kind='store'] {
+    --nc: var(--c-ok);
+  }
+
+  &[data-kind='job'] {
+    --nc: var(--c-warn);
+  }
+}
+
+.label {
+  fill: var(--c-text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+}
+
+.sub {
+  fill: var(--c-text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+}
+
+.caption {
+  color: var(--c-text-muted);
+  font-size: var(--fs-sm);
+}

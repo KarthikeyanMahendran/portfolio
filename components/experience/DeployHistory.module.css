@@ -1,0 +1,141 @@
+.log {
+  --rail-x: var(--sp-3);
+
+  position: relative;
+}
+
+.rail {
+  position: absolute;
+  inset-block: var(--sp-2);
+  inset-inline-start: calc(var(--rail-x) - 1px);
+  inline-size: 2px;
+  block-size: calc(100% - var(--sp-4));
+}
+
+.railBase {
+  stroke: var(--c-border);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.railDraw {
+  stroke: var(--c-accent);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+
+  &[data-armed] {
+    stroke-dashoffset: 1;
+  }
+}
+
+.commits {
+  display: grid;
+  gap: var(--sp-10);
+  padding: 0;
+}
+
+.commit {
+  position: relative;
+  padding-inline-start: calc(var(--rail-x) * 2 + var(--sp-6));
+}
+
+.node {
+  position: absolute;
+  inset-block-start: var(--sp-6);
+  inset-inline-start: calc(var(--rail-x) - var(--sp-1-5));
+  inline-size: var(--sp-3);
+  block-size: var(--sp-3);
+  border: var(--ring-w) solid var(--c-accent);
+  border-radius: var(--r-round);
+  background-color: var(--c-bg);
+
+  &[data-head='true'] {
+    background-color: var(--c-accent);
+    box-shadow: var(--shadow-glow);
+  }
+}
+
+.card {
+  display: grid;
+  gap: var(--sp-4);
+  padding: var(--sp-6);
+  border: var(--hairline) solid var(--c-border);
+  border-radius: var(--r-lg);
+  background-color: var(--c-surface-1);
+  box-shadow: var(--shadow-1);
+}
+
+.head {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.refs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.hash {
+  color: var(--c-warn);
+}
+
+.ref {
+  padding: 0 var(--sp-2);
+  border: var(--hairline) solid var(--c-border-strong);
+  border-radius: var(--r-pill);
+  color: var(--c-text-muted);
+
+  &[data-kind='head'] {
+    border-color: var(--c-accent-soft);
+    background-color: var(--c-accent-soft);
+    color: var(--c-accent);
+  }
+}
+
+.badge {
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-pill);
+  background-color: var(--c-warn-soft);
+  color: var(--c-warn);
+}
+
+.title {
+  font-size: var(--fs-xl);
+}
+
+.at {
+  color: var(--c-text-muted);
+  font-weight: var(--fw-regular);
+}
+
+.sub {
+  color: var(--c-text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.diff {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md);
+  background-color: color-mix(in oklab, var(--c-diff-add) 5%, var(--c-surface-1));
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+
+  li {
+    display: grid;
+    grid-template-columns: var(--sp-4) 1fr;
+  }
+}
+
+.plus {
+  color: var(--c-diff-add);
+  font-family: var(--font-mono);
+}

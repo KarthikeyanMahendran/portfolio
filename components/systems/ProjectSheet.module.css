@@ -1,0 +1,225 @@
+.sheet {
+  inset: 0;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  block-size: 100%;
+  max-block-size: 100%;
+  margin: 0;
+  padding: var(--sp-2);
+  border: 0;
+  background: transparent;
+  color: var(--c-text);
+  z-index: var(--z-sheet);
+
+  @media (width >= 48rem) {
+    padding: var(--sp-6);
+  }
+
+  &::backdrop {
+    background-color: var(--c-scrim);
+    backdrop-filter: blur(6px);
+    animation: fade var(--dur-standard) var(--ease-out-expo);
+  }
+}
+
+.frame {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  inline-size: min(100%, 68rem);
+  block-size: 100%;
+  margin-inline: auto;
+  border: var(--hairline) solid var(--c-border-strong);
+  border-radius: var(--r-xl);
+  background-color: var(--c-surface-1);
+  box-shadow: var(--shadow-3);
+  overflow: hidden;
+  animation: rise var(--dur-enter) var(--ease-out-expo);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-6) var(--sp-6) var(--sp-4);
+}
+
+.titleRow {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  color: var(--c-text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.title {
+  font-size: var(--fs-2xl);
+  letter-spacing: var(--tracking-tight);
+}
+
+.tagline {
+  color: var(--c-text-faint);
+  font-weight: var(--fw-regular);
+}
+
+.close {
+  padding: var(--sp-1) var(--sp-2);
+  border: var(--hairline) solid var(--c-border-strong);
+  border-radius: var(--r-sm);
+  color: var(--c-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+
+  &:hover {
+    color: var(--c-text);
+    background-color: var(--c-surface-3);
+  }
+}
+
+.overview,
+.demo,
+.code {
+  display: grid;
+  gap: var(--sp-5);
+  max-inline-size: var(--container-narrow);
+}
+
+.demo {
+  max-inline-size: none;
+}
+
+.lead {
+  color: var(--c-text-muted);
+  font-size: var(--fs-lg);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-8);
+
+  dt {
+    color: var(--c-text-faint);
+    font-family: var(--font-mono);
+    font-size: var(--fs-2xs);
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.h3 {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  color: var(--c-text-faint);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.highlights {
+  display: grid;
+  gap: var(--sp-3);
+  padding: 0;
+  color: var(--c-text-muted);
+
+  li {
+    display: grid;
+    grid-template-columns: var(--sp-5) 1fr;
+  }
+
+  span {
+    color: var(--c-diff-add);
+    font-family: var(--font-mono);
+  }
+}
+
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--sp-4);
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-5);
+  border: var(--hairline) solid var(--c-border);
+  border-radius: var(--r-lg);
+  background-color: var(--c-surface-2);
+
+  dt {
+    order: 2;
+    color: var(--c-text-muted);
+    font-size: var(--fs-sm);
+  }
+
+  dd {
+    order: 1;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--fs-2xl);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.note {
+  order: 3;
+  color: var(--c-text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+}
+
+.repoList {
+  display: grid;
+  gap: var(--sp-2);
+  padding: 0;
+}
+
+.repo {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--sp-3) var(--sp-4);
+  border: var(--hairline) solid var(--c-border);
+  border-radius: var(--r-md);
+  background-color: var(--c-surface-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--c-accent);
+  }
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+  min-block-size: 20rem;
+  border: var(--hairline) dashed var(--c-border);
+  border-radius: var(--r-lg);
+  color: var(--c-text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.99);
+  }
+}
