@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { profile } from '@/content/profile';
 import { getSection } from '@/content/site';
 import { ButtonLink } from '@/components/ui/Button';
@@ -15,6 +16,16 @@ export function Hero() {
     <section id="hero" className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.inner}>
         <div className={styles.copy}>
+          {profile.avatar ? (
+            <Image
+              src={profile.avatar}
+              alt={`Portrait of ${profile.name}`}
+              width={72}
+              height={72}
+              priority
+              className={styles.avatar}
+            />
+          ) : null}
           <p className={styles.meta}>
             <span>{meta.service}</span>
             <StatusPill status="operational" />

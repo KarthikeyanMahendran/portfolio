@@ -27,6 +27,14 @@
   justify-items: start;
 }
 
+.avatar {
+  inline-size: var(--sp-16);
+  block-size: var(--sp-16);
+  border: var(--hairline) solid var(--c-border-strong);
+  border-radius: var(--r-round);
+  object-fit: cover;
+}
+
 .meta {
   display: flex;
   flex-wrap: wrap;
