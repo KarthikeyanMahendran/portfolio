@@ -1,17 +1,13 @@
 import Image from 'next/image';
 import { profile } from '@/content/profile';
-import { getSection } from '@/content/site';
 import { ButtonLink } from '@/components/ui/Button';
-import { StatusPill } from '@/components/ui/StatusPill';
 import { PaletteTrigger } from '@/components/chrome/PaletteTrigger';
 import { HeroVisual } from './HeroVisual';
 import { RoleCycler } from './RoleCycler';
 import { ScrambleText } from './ScrambleText';
-import { Uptime } from './Uptime';
 import styles from './Hero.module.css';
 
 export function Hero() {
-  const meta = getSection('hero');
   return (
     <section id="hero" className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.inner}>
@@ -26,11 +22,6 @@ export function Hero() {
               className={styles.avatar}
             />
           ) : null}
-          <p className={styles.meta}>
-            <span>{meta.service}</span>
-            <StatusPill status="operational" />
-            <span className={styles.version}>{meta.version}</span>
-          </p>
 
           <h1 id="hero-title" className={styles.name}>
             <ScrambleText text={profile.firstName} className={styles.line} />
@@ -55,13 +46,6 @@ export function Hero() {
             </ButtonLink>
             <PaletteTrigger variant="ghost" label="to explore" />
           </div>
-
-          <dl className={styles.uptime}>
-            <dt>uptime · building ZenoHosp since Feb 2026</dt>
-            <dd>
-              <Uptime since={profile.buildingSince} />
-            </dd>
-          </dl>
         </div>
 
         <HeroVisual />

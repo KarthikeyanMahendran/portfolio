@@ -289,7 +289,6 @@ export default function InfluenzoLive() {
           </span>
         </span>
       }
-      badge="simulation · demo data"
       caption="Influenzo’s own UI: the ‘For you’ feed re-ranks as creators post picks — scored by following, rating, relevance and cost."
     />
   );

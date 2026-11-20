@@ -146,7 +146,7 @@ export function ZenoHospLive() {
                 <i />
               </span>
               <span className={styles.url}>
-                <Lock size={11} /> zenohosp.com · tenant-a · demo
+                <Lock size={11} /> zenohosp.com · tenant-a
               </span>
               <span className={styles.live}>
                 <span className={styles.liveDot} data-running={running} />{' '}
@@ -355,7 +355,6 @@ export function ZenoHospLive() {
         </div>
 
         <figcaption className={styles.caption}>
-          <span className={styles.simBadge}>simulation · demo data</span>
           <span>
             A day at one tenant hospital, recreated in ZenoHosp’s own UI: patients flow through HMS
             → Labs → Pharmacy → Finance while the other modules react.
@@ -367,7 +366,7 @@ export function ZenoHospLive() {
               onClick={() => setPlaying((p) => !p)}
               aria-pressed={!playing}
             >
-              {playing ? 'Pause simulation' : 'Resume simulation'}
+              {playing ? 'Pause live view' : 'Resume live view'}
             </button>
           ) : null}
         </figcaption>

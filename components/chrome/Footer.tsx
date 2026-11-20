@@ -5,8 +5,7 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       <p>
-        <span className={styles.ok}>●</span> all systems operational · © {new Date().getFullYear()}{' '}
-        {profile.name}
+        © {new Date().getFullYear()} {profile.name}
       </p>
       <p className={styles.dim}>Next.js · hand-written CSS · deployed on Vercel</p>
     </footer>

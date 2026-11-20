@@ -12,10 +12,6 @@
   font-size: var(--fs-xs);
 }
 
-.ok {
-  color: var(--c-ok);
-}
-
 .dim {
   color: var(--c-text-faint);
 }

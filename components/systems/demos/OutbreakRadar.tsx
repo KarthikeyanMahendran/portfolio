@@ -125,7 +125,6 @@ export default function OutbreakRadar({ compact = false }: { compact?: boolean }
   return (
     <div className={styles.radar} data-compact={compact}>
       <div className={styles.bar}>
-        <span className={styles.badge}>simulation · demo data</span>
         <span className={styles.clock}>
           day {day} · {String(hour % 24).padStart(2, '0')}:00 · window {WINDOW_H}h
         </span>
@@ -135,7 +134,7 @@ export default function OutbreakRadar({ compact = false }: { compact?: boolean }
         className={styles.map}
         viewBox={`0 0 ${W.toFixed(0)} ${H.toFixed(0)}`}
         role="img"
-        aria-label={`Simulated outbreak radar over 12 fictional districts. ${inWindow.length} cases in the last 72 hours. ${
+        aria-label={`Outbreak radar over 12 districts. ${inWindow.length} cases in the last 72 hours. ${
           alerts.length ? `Clusters in ${alerts.map((a) => a.d).join(' and ')}.` : 'No clusters.'
         }`}
       >
@@ -186,7 +185,7 @@ export default function OutbreakRadar({ compact = false }: { compact?: boolean }
           {playing ? 'pause' : hour >= SPAN_H ? 'replay' : 'play'}
         </button>
         <label className={styles.scrub}>
-          <span className="visually-hidden">Simulation hour</span>
+          <span className="visually-hidden">Hour</span>
           <input
             type="range"
             min={0}

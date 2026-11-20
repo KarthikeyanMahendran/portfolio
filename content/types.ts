@@ -18,8 +18,6 @@ export interface Profile {
     github: readonly Link[];
   };
   resume: { href: string; fileName: string };
-  /** ISO date the ZenoHosp work began — drives the hero uptime counter. */
-  buildingSince: string;
   /** Optional avatar, e.g. '/avatar.jpg' in /public. null hides the slot in the hero. */
   avatar: string | null;
   education: {

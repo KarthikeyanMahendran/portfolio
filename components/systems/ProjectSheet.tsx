@@ -15,7 +15,7 @@ import { Tabs } from '@/components/ui/Tabs';
 import { emit } from '@/lib/events';
 import styles from './ProjectSheet.module.css';
 
-const loading = () => <div className={styles.loading}>loading demo…</div>;
+const loading = () => <div className={styles.loading}>loading…</div>;
 const demos: Record<DemoKind, ComponentType> = {
   'outbreak-radar': dynamic(() => import('./demos/OutbreakRadar'), { ssr: false, loading }),
   'influenzo-map': dynamic(() => import('./demos/InfluenzoMap'), { ssr: false, loading }),
@@ -24,7 +24,7 @@ const demos: Record<DemoKind, ComponentType> = {
 
 const TABS: readonly { id: SheetTab; label: string }[] = [
   { id: 'overview', label: 'Overview' },
-  { id: 'demo', label: 'Demo' },
+  { id: 'demo', label: 'Try it' },
   { id: 'architecture', label: 'Architecture' },
   { id: 'metrics', label: 'Metrics' },
   { id: 'code', label: 'Code' },
@@ -72,7 +72,6 @@ export default function ProjectSheet() {
         <header className={styles.head}>
           <div className={styles.titleRow}>
             <p className={styles.kicker}>
-              <span>svc/{project.id}</span>
               <StatusPill status={project.status} label={project.statusLabel} />
             </p>
             <h2 id="sheet-title" className={styles.title}>

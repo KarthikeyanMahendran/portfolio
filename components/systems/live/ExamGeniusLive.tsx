@@ -256,7 +256,6 @@ export default function ExamGeniusLive() {
           <Sigma size={13} /> used for internal college exams
         </span>
       }
-      badge="illustrative UI · demo data"
       caption="ExamGenius isn’t public, so this is an illustrative recreation: upload a question bank, generate a unit-wise paper, LaTeX and all, on Firebase."
     />
   );

@@ -54,20 +54,7 @@ export default function OpengraphImage() {
           <div style={{ width: 14, height: 14, borderRadius: 7, background: '#ff5f57' }} />
           <div style={{ width: 14, height: 14, borderRadius: 7, background: '#febc2e' }} />
           <div style={{ width: 14, height: 14, borderRadius: 7, background: '#28c840' }} />
-          <div style={{ marginLeft: 16, color: t.faint, fontSize: 22 }}>~/karthikeyan.os</div>
-          <div
-            style={{
-              marginLeft: 'auto',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 8,
-              color: t.ok,
-              fontSize: 20,
-            }}
-          >
-            <div style={{ width: 10, height: 10, borderRadius: 5, background: t.ok }} />
-            operational
-          </div>
+          <div style={{ marginLeft: 16, color: t.faint, fontSize: 22 }}>karthikeyan mahendran</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', padding: '40px 48px', flex: 1 }}>
           <div style={{ color: t.faint, fontSize: 24 }}>$ whoami</div>

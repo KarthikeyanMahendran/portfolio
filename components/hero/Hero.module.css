@@ -35,20 +35,6 @@
   object-fit: cover;
 }
 
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--sp-3);
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  color: var(--c-text-muted);
-}
-
-.version {
-  color: var(--c-text-faint);
-}
-
 .name {
   display: grid;
   font-size: var(--fs-display);
@@ -127,29 +113,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-3);
-}
-
-.uptime {
-  display: grid;
-  gap: var(--sp-1);
-  padding: var(--sp-3) var(--sp-4);
-  border: var(--hairline) solid var(--c-border);
-  border-radius: var(--r-md);
-  background-color: var(--c-glass);
-  font-family: var(--font-mono);
-
-  dt {
-    font-size: var(--fs-2xs);
-    color: var(--c-text-faint);
-    letter-spacing: var(--tracking-mono);
-  }
-
-  dd {
-    margin: 0;
-    font-size: var(--fs-md);
-    font-variant-numeric: tabular-nums;
-    color: var(--c-text);
-  }
 }
 
 .visual {

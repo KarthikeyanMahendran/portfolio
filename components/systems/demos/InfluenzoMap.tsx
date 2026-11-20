@@ -42,7 +42,6 @@ export default function InfluenzoMap() {
   return (
     <div className={styles.demo}>
       <div className={styles.controls}>
-        <span className={styles.badge}>demo data</span>
         <fieldset className={styles.people}>
           <legend className={styles.legend}>influencer</legend>
           {influencers.map((inf) => (
@@ -183,8 +182,7 @@ export default function InfluenzoMap() {
       </div>
       <p className={styles.caption}>
         Score = rating (amber bar) · relevance to the influencer’s niche (teal) · affordability
-        (green). Stylised city positions, not a map. Handles, spots and ratings are invented demo
-        data.
+        (green). Stylised city positions, not a map.
       </p>
     </div>
   );

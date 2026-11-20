@@ -16,7 +16,7 @@ export function ShowcaseActions({ id, name }: { id: string; name: string }) {
         onClick={() => openProject(id, 'demo')}
         aria-haspopup="dialog"
       >
-        {id === 'medcord' ? 'Outbreak Radar demo' : 'Interactive demo'}
+        {id === 'medcord' ? 'Try Outbreak Radar' : 'Try it'}
       </Button>
     </>
   );

@@ -102,7 +102,7 @@ export default function MedCordLive() {
           <i />
         </span>
         <span className={styles.url}>
-          <Lock size={11} /> medcord · case room · demo
+          <Lock size={11} /> medcord · case room
         </span>
         <span className={styles.net} data-online={!s.msgs.some((m) => m.queued)}>
           {s.msgs.some((m) => m.queued) ? <WifiOff size={12} /> : <Wifi size={12} />}
@@ -287,7 +287,6 @@ export default function MedCordLive() {
           </span>
         </>
       }
-      badge="simulation · demo data"
       caption="A rural case room in MedCord’s own UI: a health worker sends an SBAR case, a verified doctor responds live, messages survive a dropped signal, and the platform reacts."
     />
   );

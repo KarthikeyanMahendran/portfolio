@@ -72,12 +72,11 @@ export default function CommandPalette() {
             <Command.Item
               key={s.id}
               value={`go to ${s.label}`}
-              keywords={[s.service, 'jump', 'section']}
+              keywords={['jump', 'section']}
               onSelect={run(() => jumpTo(s.id))}
               className={styles.item}
             >
               <span>Go to {s.label}</span>
-              <span className={styles.hint}>~/{s.service}</span>
             </Command.Item>
           ))}
         </Command.Group>

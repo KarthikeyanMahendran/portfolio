@@ -23,7 +23,6 @@ export const profile: Profile = {
     href: '/Karthikeyan_Mahendran_Resume.pdf',
     fileName: 'Karthikeyan_Mahendran_Resume.pdf',
   },
-  buildingSince: '2026-02-01T00:00:00+05:30',
   avatar: null,
   education: {
     school: 'Chennai Institute of Technology',

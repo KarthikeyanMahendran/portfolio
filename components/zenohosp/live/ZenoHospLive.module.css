@@ -754,15 +754,6 @@
   text-align: center;
 }
 
-.simBadge {
-  padding: 0 var(--sp-2);
-  border: var(--hairline) dashed var(--c-warn);
-  border-radius: var(--r-pill);
-  color: var(--c-warn);
-  font-family: var(--font-mono);
-  font-size: var(--fs-2xs);
-}
-
 .control {
   padding: var(--sp-1) var(--sp-3);
   border: var(--hairline) solid var(--c-border-strong);

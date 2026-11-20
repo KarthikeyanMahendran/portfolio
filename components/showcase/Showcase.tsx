@@ -19,7 +19,6 @@ interface ShowcaseProps<N extends FloatNote> {
   renderNote: (note: N) => ReactNode;
   slotClassName: (slot: number) => string | undefined;
   pins?: ReactNode;
-  badge: string;
   caption: ReactNode;
 }
 
@@ -39,7 +38,6 @@ export function Showcase<N extends FloatNote>({
   renderNote,
   slotClassName,
   pins,
-  badge,
   caption,
 }: ShowcaseProps<N>) {
   return (
@@ -81,7 +79,6 @@ export function Showcase<N extends FloatNote>({
           </div>
         </div>
         <figcaption className={styles.caption}>
-          <span className={styles.badge}>{badge}</span>
           <span>{caption}</span>
           {!still ? (
             <button
@@ -90,7 +87,7 @@ export function Showcase<N extends FloatNote>({
               onClick={onTogglePlaying}
               aria-pressed={!playing}
             >
-              {playing ? 'Pause' : 'Resume'} simulation
+              {playing ? 'Pause' : 'Resume'} live view
               <span className="visually-hidden">{running ? ' (running)' : ' (paused)'}</span>
             </button>
           ) : null}

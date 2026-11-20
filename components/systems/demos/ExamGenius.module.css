@@ -14,15 +14,6 @@
   gap: var(--sp-3);
 }
 
-.badge {
-  padding: 0 var(--sp-2);
-  border: var(--hairline) dashed var(--c-warn);
-  border-radius: var(--r-pill);
-  color: var(--c-warn);
-  font-family: var(--font-mono);
-  font-size: var(--fs-2xs);
-}
-
 .units {
   display: flex;
   gap: var(--sp-1);

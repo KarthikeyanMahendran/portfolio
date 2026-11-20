@@ -18,7 +18,7 @@ export function ZenoHosp() {
           ZenoHosp <span className={styles.dim}>— {zenohosp.tagline.toLowerCase()}</span>
         </>
       }
-      lede="Healthcare software live in 3+ hospitals. Watch a simulated day run through the suite, then trace a request through the multi-tenant architecture."
+      lede="Healthcare software live in 3+ hospitals. Watch a day run through the suite, then trace a request through the multi-tenant architecture."
     >
       <ZenoHospLive />
       <div className={styles.top}>

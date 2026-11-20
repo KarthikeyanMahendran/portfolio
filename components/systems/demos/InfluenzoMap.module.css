@@ -15,15 +15,6 @@
   gap: var(--sp-4);
 }
 
-.badge {
-  padding: 0 var(--sp-2);
-  border: var(--hairline) dashed var(--c-warn);
-  border-radius: var(--r-pill);
-  color: var(--c-warn);
-  font-family: var(--font-mono);
-  font-size: var(--fs-2xs);
-}
-
 .legend {
   margin-block-end: var(--sp-1);
   color: var(--c-text-faint);

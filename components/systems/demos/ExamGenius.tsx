@@ -46,7 +46,6 @@ export default function ExamGenius() {
   return (
     <div className={styles.demo}>
       <div className={styles.controls}>
-        <span className={styles.badge}>demo data</span>
         <fieldset className={styles.units}>
           <legend className="visually-hidden">Unit</legend>
           {Object.entries(bank).map(([id, u]) => (
@@ -78,7 +77,7 @@ export default function ExamGenius() {
             exit={reduced ? undefined : { opacity: 0, transition: { duration: 0.15 } }}
           >
             <m.header className={styles.paperHead} {...anim(0)}>
-              <p className={styles.inst}>Internal Assessment · Sample paper (demo)</p>
+              <p className={styles.inst}>Internal Assessment · Sample paper</p>
               <h4 className={styles.paperTitle}>{bank[unit]?.title}</h4>
               <p className={styles.paperMeta}>
                 <span>Time: 1 hr 30 min</span>
