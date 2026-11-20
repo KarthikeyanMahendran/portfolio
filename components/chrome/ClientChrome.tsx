@@ -3,7 +3,6 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import { useUi } from '@/components/providers/UiProvider';
-import { CustomCursor } from './CustomCursor';
 import { EventStream } from './EventStream';
 import { GridBackground } from './GridBackground';
 import { SmoothScroll } from './SmoothScroll';
@@ -36,7 +35,6 @@ export function ClientChrome() {
     <>
       <GridBackground />
       <SmoothScroll />
-      <CustomCursor />
       <EventStream />
       <Toast />
       {paletteLoaded ? <CommandPalette /> : null}

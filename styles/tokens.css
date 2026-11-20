@@ -84,10 +84,12 @@
   --tracking-snug: -0.02em;
   --tracking-mono: 0.02em;
   --tracking-caps: 0.08em;
+  --fw-thin: 200;
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-semibold: 600;
   --fw-bold: 700;
+  --fw-black: 850;
 
   /* ── Spacing (4px base) ─────────────────────────── */
   --sp-px: 1px;
@@ -223,6 +225,7 @@
   --mc-warning-bg: color-mix(in oklab, var(--mc-warning) 14%, transparent);
   --mc-danger: #ef5d6c;
   --mc-danger-bg: color-mix(in oklab, var(--mc-danger) 14%, transparent);
+  --mc-danger-text: #ff929e;
   --mc-info: #5aa7f5;
   --mc-info-bg: color-mix(in oklab, var(--mc-info) 14%, transparent);
   --mc-cyan: #22d3ee;

@@ -6,7 +6,7 @@ as a deployment history and skills as a dependency graph. A Kafka-style event st
 the visitor does.
 
 **Stack:** Next.js 15 (App Router) · TypeScript (strict) · hand-written CSS Modules + design
-tokens · Framer Motion · GSAP ScrollTrigger · Lenis · React Three Fiber · d3-force · cmdk ·
+tokens · Framer Motion · GSAP ScrollTrigger · Lenis · d3-force · cmdk ·
 KaTeX · Resend · Vercel Analytics.
 
 ## Quick start
@@ -44,8 +44,8 @@ app/                 layout (fonts, metadata, JSON-LD), page, OG image, sitemap,
   fonts.ts           self-hosted Geist with metric-matched fallbacks
 content/             ALL copy and data, typed (profile, experience, projects, skills…)
 components/
-  chrome/            navbar, boot sequence, command palette, event stream, cursor, grid
-  hero/              scramble name, role cycler, uptime, 3D graph and 2D fallback
+  chrome/            navbar, boot sequence, command palette, event stream, grid
+  hero/              heartbeat name reveal (pure CSS), role cycler, 3D product collage
   experience/        git-log timeline (GSAP draw)
   zenohosp/          ZenoHosp live simulation (live/) + multi-tenant architecture explorer
   showcase/          shared kit for product simulations (useSim reducer hook, stage, floatables)
@@ -84,14 +84,14 @@ Recruiter Mode all pick it up automatically.
 
 ## Performance and accessibility
 
-- The heavy pieces are code-split and load only when needed:
-  - **3D graph:** desktop only, loaded when the browser is idle.
-  - **Skills graph, demos, GSAP, Lenis, palette and sheet:** loaded on view or on first use.
-- **Mobile, reduced motion or no WebGL:** a lightweight SVG graph replaces the 3D one.
-- **`prefers-reduced-motion`:** no boot sequence, no Lenis, no custom cursor, no WebGL, and the
-  counters show their final values.
+- **Code-splitting:** the product simulations, skills graph, demos, GSAP, Lenis, palette and
+  sheet load on view or on first use.
+- **Hero:** the name reveal is pure CSS and the product collage has no WebGL, so the hero
+  ships almost no JavaScript.
+- **`prefers-reduced-motion`:** no boot sequence, no Lenis, the name and collage appear
+  instantly, simulations show a still snapshot, and the counters show their final values.
 - **Recruiter Mode:** stored in `localStorage` and applied before first paint, so nothing
-  flashes. It never loads three.js, GSAP or Lenis.
+  flashes. It never loads GSAP, Lenis or the simulations.
 - **Fonts:** self-hosted with `display: optional` and metric-matched fallbacks, so CLS is 0.
 - **Text alternatives:** every canvas and SVG visualisation has one. Native `<dialog>` handles
   focus trapping, and the tabs follow the WAI-ARIA pattern.

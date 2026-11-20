@@ -1,0 +1,445 @@
+/* Hero product collage — colours come from the product palettes (--zh-*, --mc-*, --inf-*). */
+
+.collage {
+  --px: 0;
+  --py: 0;
+
+  overflow-x: clip;
+  overflow-clip-margin: var(--gutter);
+  position: relative;
+  container-type: inline-size;
+  inline-size: min(100%, 36rem);
+  aspect-ratio: 36 / 32;
+  justify-self: center;
+}
+
+.glow {
+  position: absolute;
+  inset: 6%;
+  z-index: var(--z-below);
+  background:
+    radial-gradient(40% 40% at 30% 30%, var(--zh-glow-a), transparent 70%),
+    radial-gradient(40% 40% at 75% 55%, var(--mc-glow-a), transparent 70%),
+    radial-gradient(35% 35% at 35% 85%, var(--inf-glow-a), transparent 70%);
+  filter: blur(48px);
+}
+
+/* Fixed-size stage, scaled to fit the column */
+.scene {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 36rem;
+  block-size: 32rem;
+  translate: -50% -50%;
+  transform: perspective(1800px) rotateY(-12deg) rotateX(7deg) rotateY(calc(var(--px) * 4deg))
+    rotateX(calc(var(--py) * -3deg));
+  transform-style: preserve-3d;
+}
+
+@container (width < 34rem) {
+  .scene {
+    scale: 0.86;
+  }
+}
+
+@container (width < 30rem) {
+  .scene {
+    scale: 0.74;
+  }
+}
+
+@container (width < 26rem) {
+  .scene {
+    scale: 0.62;
+  }
+}
+
+@container (width < 23rem) {
+  .scene {
+    scale: 0.54;
+  }
+}
+
+/* Layers: each sits at its own depth and drifts with the pointer */
+.layer {
+  --d: 1;
+
+  position: absolute;
+  transform: translate3d(
+    calc(var(--px) * var(--d) * 9px),
+    calc(var(--py) * var(--d) * 7px),
+    calc(var(--d) * 28px)
+  );
+  animation: rise 900ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--d) * 110ms + 300ms);
+
+  &[data-depth='2'] {
+    --d: 2;
+  }
+
+  &[data-depth='3'] {
+    --d: 3;
+  }
+
+  &[data-depth='4'] {
+    --d: 4;
+  }
+}
+
+:root[data-boot='pending'] .layer {
+  animation-play-state: paused;
+}
+
+/* ── ZenoHosp (back) ─────────────────────────────── */
+.zh {
+  inset-block-start: 3%;
+  inset-inline-start: 0;
+  inline-size: 74%;
+  padding: var(--sp-4);
+  border: var(--hairline) solid var(--zh-border);
+  border-radius: var(--r-lg);
+  background-color: var(--zh-bg);
+  box-shadow: var(--zh-shadow-float);
+  color: var(--zh-text);
+  font-family: var(--zh-font);
+}
+
+.zhBar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-block-end: var(--sp-3);
+}
+
+.zhIcon {
+  display: grid;
+  place-items: center;
+  inline-size: var(--sp-6);
+  block-size: var(--sp-6);
+  border-radius: var(--app-radius);
+  background-color: var(--zh-black);
+  color: var(--zh-lime);
+}
+
+.zhWord {
+  font-size: var(--app-fs-md);
+  font-weight: var(--fw-medium);
+
+  b {
+    margin-inline-start: var(--sp-1);
+    padding: 0 var(--sp-1);
+    border-radius: var(--app-radius-sm);
+    background-color: var(--zh-lime);
+    color: var(--zh-black);
+    font-size: var(--app-fs-2xs);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--tracking-caps);
+  }
+}
+
+.zhTenant {
+  margin-inline-start: auto;
+  color: var(--zh-text-2);
+  font-size: var(--app-fs-2xs);
+}
+
+.zhStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-2);
+  margin-block-end: var(--sp-3);
+}
+
+.zhStat {
+  display: grid;
+  padding: var(--sp-2) var(--sp-2-5);
+  border: var(--hairline) solid var(--zh-border);
+  border-radius: var(--app-radius-lg);
+  background-color: var(--zh-surface);
+
+  small {
+    color: var(--zh-text-2);
+    font-size: var(--app-fs-2xs);
+  }
+
+  strong {
+    font-size: var(--app-fs-lg);
+    font-weight: var(--fw-bold);
+  }
+}
+
+.zhQueue {
+  display: grid;
+  gap: var(--sp-1);
+  padding: var(--sp-2-5);
+  border: var(--hairline) solid var(--zh-border);
+  border-radius: var(--app-radius-lg);
+  background-color: var(--zh-surface);
+
+  p {
+    margin-block-end: var(--sp-1);
+    font-size: var(--app-fs-sm);
+    font-weight: var(--fw-semibold);
+  }
+}
+
+.zhRow {
+  display: grid;
+  grid-template-columns: 2rem 1fr 1.2fr auto;
+  align-items: center;
+  gap: var(--sp-2);
+  padding-block: var(--sp-1);
+  border-block-start: var(--hairline) solid var(--zh-bg);
+  color: var(--zh-text-2);
+  font-size: var(--app-fs-xs);
+
+  span:first-child {
+    color: var(--zh-text-2);
+  }
+
+  em {
+    padding: 0 var(--sp-1-5);
+    border-radius: var(--r-pill);
+    background-color: var(--zh-info-bg);
+    color: var(--zh-info);
+    font-size: var(--app-fs-2xs);
+    font-style: normal;
+    font-weight: var(--fw-semibold);
+  }
+
+  em[data-k='lab'] {
+    background-color: var(--zh-violet-bg);
+    color: var(--zh-violet);
+  }
+
+  em[data-k='billed'] {
+    background-color: var(--zh-success-bg);
+    color: var(--zh-success);
+  }
+}
+
+/* ── MedCord (middle) ────────────────────────────── */
+.mc {
+  inset-block-start: 38%;
+  inset-inline-end: 0;
+  inline-size: 50%;
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  border-radius: var(--r-lg);
+  background-color: var(--mc-surface);
+  box-shadow: var(--mc-shadow-window);
+  color: var(--mc-text);
+  font-family: var(--mc-font);
+}
+
+.mcHead {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding-block-end: var(--sp-2);
+  border-block-end: var(--hairline) solid var(--mc-border);
+  font-size: var(--app-fs-sm);
+  font-weight: var(--fw-semibold);
+
+  em {
+    margin-inline-start: auto;
+    padding: 0 var(--sp-1-5);
+    border-radius: var(--r-pill);
+    background-color: var(--mc-danger-bg);
+    color: var(--mc-danger-text);
+    font-size: var(--app-fs-2xs);
+    font-style: normal;
+  }
+}
+
+.mcBubble {
+  display: grid;
+  gap: var(--sp-0-5);
+  max-inline-size: 90%;
+  padding: var(--sp-1-5) var(--sp-2-5);
+  border: var(--hairline) solid var(--mc-border);
+  border-radius: var(--app-radius-lg);
+  background-color: var(--mc-surface-2);
+  font-size: var(--app-fs-xs);
+  line-height: var(--lh-snug);
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-1);
+    color: var(--mc-text-2);
+    font-size: var(--app-fs-2xs);
+
+    svg {
+      color: var(--mc-brand-text);
+    }
+  }
+
+  &[data-who='doctor'] {
+    justify-self: end;
+    border-color: transparent;
+    background-color: var(--mc-brand-soft);
+  }
+}
+
+/* ── Influenzo (front) ───────────────────────────── */
+.inf {
+  inset-block-end: 1%;
+  inset-inline-start: 7%;
+  inline-size: 40%;
+  display: grid;
+  border: var(--hairline) solid var(--inf-border);
+  border-radius: var(--r-lg);
+  background-color: var(--inf-surface);
+  box-shadow: var(--zh-shadow-float);
+  color: var(--inf-text);
+  font-family: var(--inf-font);
+  overflow: hidden;
+}
+
+.infMedia {
+  position: relative;
+  display: block;
+  block-size: 5rem;
+  background: var(--inf-cuisine-0);
+
+  span {
+    position: absolute;
+    inset-block-end: var(--sp-1-5);
+    inset-inline-start: var(--sp-1-5);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-1);
+    padding: 0 var(--sp-1-5);
+    border-radius: var(--r-pill);
+    background-color: color-mix(in oklab, var(--inf-text) 70%, transparent);
+    color: var(--inf-surface);
+    font-size: var(--app-fs-2xs);
+    font-weight: var(--fw-semibold);
+  }
+}
+
+.infBody {
+  display: grid;
+  gap: var(--sp-1);
+  padding: var(--sp-2-5);
+}
+
+.infTitle {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--app-fs-md);
+  font-weight: var(--fw-bold);
+
+  b {
+    color: var(--inf-accent-dark);
+    font-size: var(--app-fs-sm);
+  }
+}
+
+.infPlace {
+  color: var(--inf-text);
+  font-size: var(--app-fs-2xs);
+}
+
+.infFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.infChip {
+  padding: 0 var(--sp-1-5);
+  border-radius: var(--r-pill);
+  background-color: var(--inf-accent-soft);
+  color: var(--inf-accent-dark);
+  font-size: var(--app-fs-2xs);
+  font-weight: var(--fw-semibold);
+}
+
+.infRing {
+  display: grid;
+  place-items: center;
+  inline-size: var(--sp-8);
+  block-size: var(--sp-8);
+  border: var(--ring-w) solid var(--inf-accent-soft);
+  border-block-start-color: var(--inf-accent);
+  border-inline-end-color: var(--inf-accent);
+  border-radius: var(--r-round);
+  font-size: var(--app-fs-2xs);
+  font-weight: var(--fw-bold);
+}
+
+/* ── Notification chips ──────────────────────────── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-1-5) var(--sp-3) var(--sp-1-5) var(--sp-1-5);
+  border: var(--hairline) solid var(--zh-border);
+  border-radius: var(--r-pill);
+  background-color: var(--zh-surface);
+  box-shadow: var(--zh-shadow-float);
+  color: var(--zh-text);
+  font-family: var(--zh-font);
+  font-size: var(--app-fs-xs);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+
+.chipA {
+  inset-block-start: -2%;
+  inset-inline-end: 6%;
+}
+
+.chipB {
+  inset-block-end: 20%;
+  inset-inline-end: 6%;
+}
+
+.chipC {
+  inset-block-start: 47%;
+  inset-inline-start: -5%;
+
+  @container (width < 30rem) {
+    inset-inline-start: 1%;
+  }
+}
+
+.chipIcon {
+  display: grid;
+  place-items: center;
+  inline-size: var(--sp-6);
+  block-size: var(--sp-6);
+  border-radius: var(--r-round);
+
+  &[data-k='lab'] {
+    background-color: var(--zh-violet-bg);
+    color: var(--zh-violet);
+  }
+
+  &[data-k='mc'] {
+    background-color: var(--mc-brand);
+    color: var(--mc-on-brand);
+  }
+
+  &[data-k='inf'] {
+    background-color: var(--inf-accent-soft);
+    color: var(--inf-accent-dark);
+  }
+}
+
+/* Clip-wipe + rise (no opacity), so text is always rendered at full contrast */
+@keyframes rise {
+  from {
+    clip-path: inset(0 0 100% 0);
+    translate: 0 40px;
+  }
+
+  to {
+    clip-path: inset(-4rem);
+    translate: 0 0;
+  }
+}

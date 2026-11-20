@@ -1,0 +1,187 @@
+.name {
+  position: relative;
+  display: grid;
+
+  /* Never wider than its column: capped by the hero container's inline size */
+  font-size: min(var(--fs-display), var(--name-max, 15cqi));
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: 0.92;
+}
+
+.word {
+  --base: 0ms;
+
+  display: block;
+  white-space: nowrap;
+
+  &[data-second='true'] {
+    --base: 420ms;
+
+    color: var(--c-text-muted);
+  }
+}
+
+/* Each glyph: an invisible ghost at the final weight holds the box; the ink animates over it */
+.char {
+  position: relative;
+  display: inline-block;
+  color: transparent;
+
+  &::after {
+    content: attr(data-c);
+    position: absolute;
+    inset: 0;
+    color: var(--c-text);
+    text-align: center;
+    animation: beat 1100ms var(--ease-out-expo) both;
+    animation-delay: calc(var(--base) + var(--i, 0ms) + 120ms);
+  }
+
+  .word[data-second='true'] &::after {
+    color: var(--c-text-muted);
+  }
+}
+
+.char:nth-child(1) {
+  --i: 0ms;
+}
+
+.char:nth-child(2) {
+  --i: 70ms;
+}
+
+.char:nth-child(3) {
+  --i: 140ms;
+}
+
+.char:nth-child(4) {
+  --i: 210ms;
+}
+
+.char:nth-child(5) {
+  --i: 280ms;
+}
+
+.char:nth-child(6) {
+  --i: 350ms;
+}
+
+.char:nth-child(7) {
+  --i: 420ms;
+}
+
+.char:nth-child(8) {
+  --i: 490ms;
+}
+
+.char:nth-child(9) {
+  --i: 560ms;
+}
+
+.char:nth-child(10) {
+  --i: 630ms;
+}
+
+.char:nth-child(11) {
+  --i: 700ms;
+}
+
+.char:nth-child(12) {
+  --i: 770ms;
+}
+
+.char:nth-child(13) {
+  --i: 840ms;
+}
+
+.char:nth-child(14) {
+  --i: 910ms;
+}
+
+.ecg {
+  inline-size: min(100%, 38rem);
+  block-size: var(--sp-10);
+  margin-block-start: var(--sp-2);
+  overflow: visible;
+}
+
+.trace,
+.pulse {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.trace {
+  stroke: var(--c-accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0.45;
+  animation: draw 1800ms cubic-bezier(0.45, 0, 0.2, 1) 120ms forwards;
+}
+
+/* A bright head that runs along the trace once, like a monitor sweep */
+.pulse {
+  stroke: var(--c-accent);
+  stroke-width: 3;
+  stroke-dasharray: 0.05 1;
+  stroke-dashoffset: 0.05;
+  filter: drop-shadow(0 0 6px var(--c-accent-glow));
+  opacity: 0;
+  animation: sweep 1800ms cubic-bezier(0.45, 0, 0.2, 1) 120ms forwards;
+}
+
+/* Hold everything while the boot sequence covers the page */
+:root[data-boot='pending'] .char::after,
+:root[data-boot='pending'] .trace,
+:root[data-boot='pending'] .pulse {
+  animation-play-state: paused;
+}
+
+@keyframes beat {
+  0% {
+    opacity: 0;
+    font-weight: var(--fw-thin);
+    transform: translateY(0.14em);
+    filter: blur(8px);
+  }
+
+  45% {
+    opacity: 1;
+    font-weight: var(--fw-black);
+    transform: translateY(-0.03em);
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    font-weight: var(--fw-semibold);
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sweep {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 0.05;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -1;
+  }
+}

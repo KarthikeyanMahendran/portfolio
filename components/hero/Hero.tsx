@@ -2,9 +2,9 @@ import Image from 'next/image';
 import { profile } from '@/content/profile';
 import { ButtonLink } from '@/components/ui/Button';
 import { PaletteTrigger } from '@/components/chrome/PaletteTrigger';
-import { HeroVisual } from './HeroVisual';
+import { HeroCollage } from './HeroCollage';
+import { NameReveal } from './NameReveal';
 import { RoleCycler } from './RoleCycler';
-import { ScrambleText } from './ScrambleText';
 import styles from './Hero.module.css';
 
 export function Hero() {
@@ -23,10 +23,7 @@ export function Hero() {
             />
           ) : null}
 
-          <h1 id="hero-title" className={styles.name}>
-            <ScrambleText text={profile.firstName} className={styles.line} />
-            <ScrambleText text="Mahendran" className={styles.line} delay={350} duration={1500} />
-          </h1>
+          <NameReveal id="hero-title" first={profile.firstName} last="Mahendran" />
 
           <p className={styles.headline}>
             <RoleCycler roles={profile.roles} />
@@ -48,7 +45,7 @@ export function Hero() {
           </div>
         </div>
 
-        <HeroVisual />
+        <HeroCollage />
       </div>
     </section>
   );

@@ -149,6 +149,7 @@
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+      animation-delay: 0s !important;
     }
   }
 
@@ -164,18 +165,6 @@
 
   .lenis.lenis-stopped {
     overflow: hidden;
-  }
-
-  /* Custom cursor hides the native one only while active */
-  html[data-cursor='custom'] body,
-  html[data-cursor='custom'] a,
-  html[data-cursor='custom'] button,
-  html[data-cursor='custom'] [role='button'] {
-    cursor: none;
-  }
-
-  html[data-cursor='custom'] :is(input, textarea) {
-    cursor: text;
   }
 }
 

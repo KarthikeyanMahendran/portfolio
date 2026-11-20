@@ -15,8 +15,6 @@
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
-    "@react-three/drei": "^10.7.9",
-    "@react-three/fiber": "^9.8.2",
     "@vercel/analytics": "^2.0.1",
     "cmdk": "^1.1.1",
     "d3-force": "^3.0.1",
@@ -29,8 +27,7 @@
     "next": "15.5.29",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "resend": "^6.39.0",
-    "three": "^0.187.0"
+    "resend": "^6.39.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
@@ -39,7 +36,6 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/three": "^0.187.0",
     "eslint": "^9",
     "eslint-config-next": "15.5.29",
     "eslint-config-prettier": "^10.1.8",
