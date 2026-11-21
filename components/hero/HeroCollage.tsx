@@ -10,6 +10,7 @@ import {
   Users,
 } from 'lucide-react';
 import Image from 'next/image';
+import { asset } from '@/lib/asset';
 import { useEffect, useRef } from 'react';
 
 import styles from './HeroCollage.module.css';
@@ -105,7 +106,7 @@ export function HeroCollage() {
         {/* Middle: MedCord case chat */}
         <div className={`${styles.layer} ${styles.mc}`} data-depth="2">
           <div className={styles.mcHead}>
-            <Image src="/brands/medcord.png" alt="" width={20} height={20} />
+            <Image src={asset('/brands/medcord.png')} alt="" width={20} height={20} />
             <span>Case chat</span>
             <em>Urgent</em>
           </div>

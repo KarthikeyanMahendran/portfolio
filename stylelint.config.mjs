@@ -70,7 +70,7 @@ const config = {
       },
     },
   ],
-  ignoreFiles: ['.next/**', 'node_modules/**'],
+  ignoreFiles: ['.next/**', 'node_modules/**', 'out/**'],
 };
 
 export default config;

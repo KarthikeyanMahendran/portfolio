@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { asset } from '@/lib/asset';
 import { profile } from '@/content/profile';
 import { ButtonLink } from '@/components/ui/Button';
 import { PaletteTrigger } from '@/components/chrome/PaletteTrigger';
@@ -14,7 +15,7 @@ export function Hero() {
         <div className={styles.copy}>
           {profile.avatar ? (
             <Image
-              src={profile.avatar}
+              src={asset(profile.avatar)}
               alt={`Portrait of ${profile.name}`}
               width={72}
               height={72}

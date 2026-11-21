@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import Image from 'next/image';
+import { asset } from '@/lib/asset';
 import { useEffect } from 'react';
 import { Showcase } from '@/components/showcase/Showcase';
 import { useSim } from '@/components/showcase/useSim';
@@ -113,7 +114,7 @@ export default function MedCordLive() {
       <div className={styles.shell}>
         <nav className={styles.rail}>
           <span className={styles.logo}>
-            <Image src="/brands/medcord.png" alt="" width={30} height={30} />
+            <Image src={asset('/brands/medcord.png')} alt="" width={30} height={30} />
           </span>
           <span className={styles.railSep} />
           {RAIL.map((r, i) => (

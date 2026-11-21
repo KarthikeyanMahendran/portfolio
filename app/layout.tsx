@@ -13,7 +13,8 @@ const description =
   'Backend & full-stack engineer building multi-tenant systems, event pipelines and AI tooling. Healthcare software live in 3+ hospitals for 5,000+ patients.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  // Origin only: Next adds the base path itself to generated image URLs.
+  metadataBase: new URL(new URL(siteUrl).origin),
   title: { default: title, template: `%s · ${profile.name}` },
   description,
   applicationName: profile.handle,
@@ -31,10 +32,10 @@ export const metadata: Metadata = {
     'LLM tooling',
     'Chennai',
   ],
-  alternates: { canonical: '/' },
+  alternates: { canonical: `${siteUrl}/` },
   openGraph: {
     type: 'profile',
-    url: '/',
+    url: `${siteUrl}/`,
     siteName: profile.handle,
     title,
     description,

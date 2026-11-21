@@ -1,3 +1,4 @@
+import { asset } from '@/lib/asset';
 import type { Metric, Profile } from './types';
 
 export const profile: Profile = {
@@ -20,7 +21,7 @@ export const profile: Profile = {
     ],
   },
   resume: {
-    href: '/Karthikeyan_Mahendran_Resume.pdf',
+    href: asset('/Karthikeyan_Mahendran_Resume.pdf'),
     fileName: 'Karthikeyan_Mahendran_Resume.pdf',
   },
   avatar: null,

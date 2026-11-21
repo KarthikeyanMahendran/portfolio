@@ -96,6 +96,26 @@ Recruiter Mode all pick it up automatically.
 - **Text alternatives:** every canvas and SVG visualisation has one. Native `<dialog>` handles
   focus trapping, and the tabs follow the WAI-ARIA pattern.
 
+## Deploy on GitHub Pages (free public URL)
+
+A workflow in `.github/workflows/deploy-pages.yml` builds a static export and publishes it to
+**https://karthikeyanmahendran.github.io/portfolio/**. It runs on every push to `main`, every
+6 hours (to refresh the GitHub panel) and on demand from the Actions tab.
+
+1. Go to **Settings → Pages** and set **Source** to **GitHub Actions**. This is a one-time step.
+2. Push to `main`. The site is live once the "Deploy to GitHub Pages" run goes green.
+
+Static hosting differs from Vercel in three ways:
+
+- **Contact form:** it validates, then opens a pre-filled email instead of sending through
+  Resend (`lib/contactStatic.ts` replaces the server action).
+- **GitHub panel:** the data refreshes through the scheduled rebuild, not ISR.
+- **Security headers:** these are Vercel-only.
+
+To try the Pages build locally:
+`GITHUB_PAGES=true NEXT_PUBLIC_BASE_PATH=/portfolio npx next build`, then serve `out/` under
+`/portfolio/`.
+
 ## Deploy on Vercel
 
 1. Push this repo to GitHub.

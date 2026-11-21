@@ -15,11 +15,6 @@ const eslintConfig = [
     },
   },
   {
-    // next/og (Satori) only understands inline styles.
-    files: ['app/opengraph-image.tsx'],
-    rules: { 'react/forbid-dom-props': 'off' },
-  },
-  {
     ignores: ['node_modules/**', '.next/**', 'out/**', 'build/**', 'next-env.d.ts'],
   },
 ];
