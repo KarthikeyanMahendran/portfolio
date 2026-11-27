@@ -284,7 +284,7 @@ export default function MedCordLive() {
             <ShieldCheck size={13} /> verified doctors only
           </span>
           <span className={styles.pin} data-pos="b">
-            143 endpoints · 218 tests · CI on every push
+            218 tests · CI on every push
           </span>
         </>
       }

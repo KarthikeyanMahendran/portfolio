@@ -1,11 +1,13 @@
 import type { EntityId, Skill, SkillCluster } from './types';
 
+/** Mirrors the résumé's Technical Skills groups. */
 export const clusters: readonly SkillCluster[] = [
   { id: 'languages', label: 'Languages' },
   { id: 'frameworks', label: 'Frameworks' },
   { id: 'data', label: 'Data & Streaming' },
-  { id: 'ai', label: 'AI/ML & MLOps' },
   { id: 'cloud', label: 'Cloud & DevOps' },
+  { id: 'ai', label: 'AI / ML' },
+  { id: 'mlops', label: 'MLOps & Monitoring' },
 ];
 
 /** Roles and projects a skill can point at. Labels only — details live elsewhere. */
@@ -20,9 +22,8 @@ export const entities: Record<EntityId, { label: string; kind: 'role' | 'project
   };
 
 /**
- * `usedIn` only lists links stated on the résumé (a project's stack line or a role's
- * bullets). Skills with an empty list are listed in Technical Skills but not tied to
- * a specific role or project there.
+ * Every skill appears on the résumé — in Technical Skills or in a role/project line.
+ * `usedIn` only links what the résumé states for that role or project.
  */
 export const skills: readonly Skill[] = [
   // Languages
@@ -32,11 +33,9 @@ export const skills: readonly Skill[] = [
     label: 'TypeScript',
     cluster: 'languages',
     usedIn: ['medcord', 'examgenius'],
-    core: true,
   },
-  { id: 'javascript', label: 'JavaScript', cluster: 'languages', usedIn: [] },
-  { id: 'python', label: 'Python', cluster: 'languages', usedIn: [] },
   { id: 'csharp', label: 'C#', cluster: 'languages', usedIn: [] },
+  { id: 'python', label: 'Python', cluster: 'languages', usedIn: [] },
   { id: 'cpp', label: 'C++', cluster: 'languages', usedIn: [] },
   { id: 'c', label: 'C', cluster: 'languages', usedIn: [] },
   { id: 'sql', label: 'SQL', cluster: 'languages', usedIn: [] },
@@ -53,15 +52,17 @@ export const skills: readonly Skill[] = [
     id: 'react',
     label: 'React.js',
     cluster: 'frameworks',
-    usedIn: ['zenohosp', 'medcord', 'influenzo'],
+    usedIn: ['zenohosp', 'medcord', 'influenzo', 'examgenius'],
     core: true,
   },
-  { id: 'node', label: 'Node.js', cluster: 'frameworks', usedIn: ['examgenius'] },
+  { id: 'angular', label: 'Angular', cluster: 'frameworks', usedIn: ['optisol'] },
+  { id: 'dotnet', label: '.NET 8', cluster: 'frameworks', usedIn: ['optisol'], core: true },
   { id: 'hibernate', label: 'Hibernate', cluster: 'frameworks', usedIn: ['influenzo'] },
-  { id: 'express', label: 'Express.js', cluster: 'frameworks', usedIn: [] },
+  { id: 'node', label: 'Node.js', cluster: 'frameworks', usedIn: [] },
   { id: 'fastapi', label: 'FastAPI', cluster: 'frameworks', usedIn: [] },
   { id: 'django', label: 'Django REST', cluster: 'frameworks', usedIn: [] },
-  { id: 'dotnet', label: '.NET 8', cluster: 'frameworks', usedIn: [] },
+  { id: 'html', label: 'HTML', cluster: 'frameworks', usedIn: [] },
+  { id: 'css', label: 'CSS', cluster: 'frameworks', usedIn: [] },
 
   // Data & Streaming
   { id: 'postgres', label: 'PostgreSQL', cluster: 'data', usedIn: ['medcord'], core: true },
@@ -74,59 +75,29 @@ export const skills: readonly Skill[] = [
   { id: 'mongodb', label: 'MongoDB', cluster: 'data', usedIn: [] },
   { id: 'supabase', label: 'Supabase', cluster: 'data', usedIn: [] },
 
-  // AI / ML & MLOps
-  { id: 'mcp', label: 'MCP', cluster: 'ai', usedIn: ['zenohosp'], core: true },
-  { id: 'prompt', label: 'Prompt Engineering', cluster: 'ai', usedIn: ['zenohosp'] },
-  { id: 'llm', label: 'LLM integration', cluster: 'ai', usedIn: ['zenohosp'] },
-  { id: 'mlflow', label: 'MLflow', cluster: 'ai', usedIn: [], core: true },
-  { id: 'rag', label: 'RAG', cluster: 'ai', usedIn: [] },
-  { id: 'langchain', label: 'LangChain', cluster: 'ai', usedIn: [] },
-  { id: 'langgraph', label: 'LangGraph', cluster: 'ai', usedIn: [] },
-  { id: 'vector', label: 'Vector Search', cluster: 'ai', usedIn: [] },
+  // Cloud & DevOps
+  { id: 'azure', label: 'Microsoft Azure', cluster: 'cloud', usedIn: ['optisol'], core: true },
+  { id: 'aws', label: 'AWS', cluster: 'cloud', usedIn: [] },
+  { id: 'gcp', label: 'Google Cloud', cluster: 'cloud', usedIn: ['aicte', 'examgenius'] },
+  { id: 'docker', label: 'Docker', cluster: 'cloud', usedIn: ['zenohosp', 'optisol'], core: true },
+  { id: 'gha', label: 'GitHub Actions', cluster: 'cloud', usedIn: ['medcord'] },
+  { id: 'vps', label: 'VPS deployment', cluster: 'cloud', usedIn: ['zenohosp'] },
+  { id: 'sendgrid', label: 'SendGrid', cluster: 'cloud', usedIn: ['optisol'] },
+
+  // AI / ML
+  { id: 'mcp', label: 'MCP · LLM tooling', cluster: 'ai', usedIn: ['zenohosp'], core: true },
+  { id: 'vertex', label: 'Vertex AI', cluster: 'ai', usedIn: ['examgenius'] },
+  { id: 'ocr', label: 'Tesseract OCR', cluster: 'ai', usedIn: ['examgenius'] },
   { id: 'pytorch', label: 'PyTorch', cluster: 'ai', usedIn: [] },
   { id: 'tensorflow', label: 'TensorFlow', cluster: 'ai', usedIn: [] },
   { id: 'sklearn', label: 'Scikit-learn', cluster: 'ai', usedIn: [] },
+  { id: 'pandas', label: 'Pandas', cluster: 'ai', usedIn: [] },
+  { id: 'numpy', label: 'NumPy', cluster: 'ai', usedIn: [] },
 
-  // Cloud & DevOps
-  { id: 'docker', label: 'Docker', cluster: 'cloud', usedIn: ['zenohosp'], core: true },
-  { id: 'vps', label: 'VPS Deployment', cluster: 'cloud', usedIn: ['zenohosp'] },
-  { id: 'gha', label: 'GitHub Actions', cluster: 'cloud', usedIn: ['medcord'] },
-  { id: 'prometheus', label: 'Prometheus', cluster: 'cloud', usedIn: ['medcord'] },
-  { id: 'grafana', label: 'Grafana', cluster: 'cloud', usedIn: ['medcord'] },
-  { id: 'gcp', label: 'GCP', cluster: 'cloud', usedIn: ['aicte'] },
-  { id: 'aws', label: 'AWS', cluster: 'cloud', usedIn: [] },
-  { id: 'azure', label: 'Azure', cluster: 'cloud', usedIn: [] },
-  { id: 'linux', label: 'Linux', cluster: 'cloud', usedIn: [] },
+  // MLOps & Monitoring
+  { id: 'mlflow', label: 'MLflow', cluster: 'mlops', usedIn: [], core: true },
+  { id: 'prometheus', label: 'Prometheus', cluster: 'mlops', usedIn: ['medcord'] },
+  { id: 'grafana', label: 'Grafana', cluster: 'mlops', usedIn: ['medcord'] },
+  { id: 'actuator', label: 'Spring Boot Actuator', cluster: 'mlops', usedIn: ['medcord'] },
+  { id: 'k6', label: 'k6', cluster: 'mlops', usedIn: [] },
 ];
-
-/** Extra skill groups from the résumé shown as text (recruiter view, skills section). */
-export const practices = {
-  'System Design': [
-    'OOP',
-    'SOLID principles',
-    'Clean architecture',
-    'Scalable fault-tolerant systems',
-    'REST APIs',
-    'Microservices',
-    'Caching',
-  ],
-  'AI Engineering': [
-    'LLM integration',
-    'Prompt Engineering',
-    'Model Context Protocol (MCP)',
-    'AI agents',
-    'AI-assisted testing',
-  ],
-  'Developer Tools': [
-    'Git / GitHub',
-    'GitLab',
-    'CI/CD pipelines',
-    'Automated testing',
-    'Postman',
-    'Meld',
-    'n8n',
-    'MLflow',
-    'LangSmith',
-  ],
-  'Also listed': ['Pandas', 'NumPy', 'HTML', 'CSS'],
-} as const;

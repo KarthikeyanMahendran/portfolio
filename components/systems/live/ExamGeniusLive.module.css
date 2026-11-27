@@ -455,7 +455,8 @@
     --a-bg: var(--eg-success-bg);
   }
 
-  &[data-app='latex'] {
+  &[data-app='ai'],
+  &[data-app='ocr'] {
     --a: var(--eg-amber);
     --a-bg: var(--eg-ink);
   }

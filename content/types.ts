@@ -26,7 +26,6 @@ export interface Profile {
     grade: string;
     period: string;
     location: string;
-    coursework: readonly string[];
   };
 }
 
@@ -97,10 +96,12 @@ export interface Project {
   architecture: Diagram;
   demo: { kind: DemoKind; title: string; blurb: string };
   repo: Link | null;
+  /** Deployed product URL, when there is one. */
+  live: Link | null;
   size: 'lg' | 'md';
 }
 
-export type SkillClusterId = 'languages' | 'frameworks' | 'data' | 'ai' | 'cloud';
+export type SkillClusterId = 'languages' | 'frameworks' | 'data' | 'cloud' | 'ai' | 'mlops';
 
 export interface SkillCluster {
   id: SkillClusterId;

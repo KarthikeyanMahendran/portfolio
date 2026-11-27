@@ -143,22 +143,41 @@ export default function ProjectSheet() {
 
           {tab === 'code' ? (
             <div className={styles.code}>
-              {project.repo ? (
-                <a
-                  href={project.repo.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={styles.repo}
-                >
-                  <span>{project.repo.label}</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
+              {project.live || project.repo ? (
+                <ul className={styles.repoList} role="list">
+                  {project.live ? (
+                    <li>
+                      <a
+                        href={project.live.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={styles.repo}
+                      >
+                        <span>Live · {project.live.label}</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </li>
+                  ) : null}
+                  {project.repo ? (
+                    <li>
+                      <a
+                        href={project.repo.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={styles.repo}
+                      >
+                        <span>GitHub · {project.repo.label}</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </li>
+                  ) : null}
+                </ul>
               ) : (
                 <p className={styles.lead}>
-                  The repository link for {project.name} isn’t public yet. My public work lives on
-                  GitHub:
+                  The repository link for {project.name} isn’t public yet.
                 </p>
               )}
+              <p className={styles.h3}>More on GitHub</p>
               <ul className={styles.repoList} role="list">
                 {profile.links.github.map((g) => (
                   <li key={g.href}>

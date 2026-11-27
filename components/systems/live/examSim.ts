@@ -1,14 +1,14 @@
 /**
- * ExamGenius simulation — an ILLUSTRATIVE UI (the original app isn't public). DEMO DATA:
- * questions come from the demo bank. Flow mirrors the résumé: question-bank uploads,
- * unit-wise generation, LaTeX math; auth, database and hosting on Firebase.
+ * ExamGenius simulation — an ILLUSTRATIVE UI. DEMO DATA: questions come from the demo bank.
+ * Flow mirrors the résumé: question banks in, Tesseract OCR for timetables, Vertex AI for
+ * question enhancement and formatting, papers out; auth, database and hosting on Firebase.
  */
 import { pushNote } from '@/components/showcase/useSim';
 import type { FloatNote } from '@/components/showcase/useSim';
 import { mulberry32 } from '@/components/systems/demos/rng';
 import { bank, pick, renderMath } from '@/components/systems/demos/examBank';
 
-export type EgApp = 'auth' | 'upload' | 'generate' | 'ready' | 'latex' | 'export';
+export type EgApp = 'auth' | 'upload' | 'ocr' | 'generate' | 'ready' | 'ai' | 'export';
 export type Phase = 'upload' | 'generate' | 'ready';
 
 export interface EgNote extends FloatNote {
@@ -94,7 +94,22 @@ export function egStep(prev: EgState): EgState {
 
   if (prev.phase === 'upload') {
     const uploadPct = Math.min(100, prev.uploadPct + 34);
-    if (uploadPct < 100) return { ...prev, tick, uploadPct };
+    if (uploadPct < 100) {
+      // Midway through the upload, OCR pulls the exam timetable
+      return prev.uploadPct === 34
+        ? {
+            ...prev,
+            tick,
+            uploadPct,
+            notes: pushNote<EgNote>(prev.notes, {
+              id: tick,
+              app: 'ocr',
+              title: 'Timetable extracted',
+              detail: 'Tesseract OCR · scanned schedule',
+            }),
+          }
+        : { ...prev, tick, uploadPct };
+    }
     const n = bank[unit]?.questions.length ?? 0;
     return {
       ...prev,
@@ -143,7 +158,7 @@ export function egStep(prev: EgState): EgState {
     };
   }
 
-  // ready: LaTeX note → export note → next unit
+  // ready: AI enhancement note → export note → next unit
   if (prev.readyBeats === 0) {
     return {
       ...prev,
@@ -151,9 +166,9 @@ export function egStep(prev: EgState): EgState {
       readyBeats: 1,
       notes: pushNote<EgNote>(prev.notes, {
         id: tick,
-        app: 'latex',
-        title: 'LaTeX rendered',
-        detail: `${equationCount(prev.paper)} equations · print-ready`,
+        app: 'ai',
+        title: 'Questions enhanced',
+        detail: `Vertex AI · wording and formatting, ${equationCount(prev.paper)} equations`,
       }),
     };
   }

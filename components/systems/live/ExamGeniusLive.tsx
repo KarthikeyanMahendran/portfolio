@@ -8,8 +8,10 @@ import {
   FileDown,
   FileUp,
   Lock,
+  ScanText,
   ShieldCheck,
   Sigma,
+  Sparkles,
   Upload,
   Wand2,
 } from 'lucide-react';
@@ -29,7 +31,8 @@ const noteIcon: Record<EgApp, LucideIcon> = {
   upload: FileUp,
   generate: Wand2,
   ready: FileCheck2,
-  latex: Sigma,
+  ai: Sparkles,
+  ocr: ScanText,
   export: FileDown,
 };
 
@@ -231,7 +234,7 @@ export default function ExamGeniusLive() {
                 </span>
                 <span>{partB.length}/2</span>
               </div>
-              <p className={styles.bpNote}>Unit-wise generation · LaTeX math</p>
+              <p className={styles.bpNote}>Unit-wise · Vertex AI-enhanced</p>
             </aside>
           </div>
         </main>
@@ -253,10 +256,10 @@ export default function ExamGeniusLive() {
       slotClassName={slotClass}
       pins={
         <span className={styles.pin}>
-          <Sigma size={13} /> used for internal college exams
+          <Sigma size={13} /> 15 departments · 10,000+ students
         </span>
       }
-      caption="ExamGenius isn’t public, so this is an illustrative recreation: upload a question bank, generate a unit-wise paper, LaTeX and all, on Firebase."
+      caption="An illustrative recreation of ExamGenius: question banks in, OCR and Vertex AI clean them up, unit-wise papers out — cutting paper processing from a week to under an hour."
     />
   );
 }

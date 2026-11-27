@@ -35,7 +35,7 @@ export function Systems() {
               </dl>
               <ChipList items={p.stack} label={`${p.name} stack`} />
               <div className={styles.actions}>
-                <ShowcaseActions id={p.id} name={p.name} />
+                <ShowcaseActions id={p.id} name={p.name} live={p.live} repo={p.repo} />
               </div>
             </article>
             <LazyLive id={p.id} />

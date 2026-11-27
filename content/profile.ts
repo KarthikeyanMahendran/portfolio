@@ -7,7 +7,7 @@ export const profile: Profile = {
   handle: 'karthikeyan.os',
   roles: ['Full-Stack Engineer', 'Backend & Distributed Systems', 'AI / LLM Tooling'],
   summary:
-    'Software engineer building scalable, fault-tolerant systems and APIs, with healthcare software live in 3+ hospitals for 5,000+ patients. Skilled in Java, Spring Boot, React, PostgreSQL, Kafka, CI/CD and ML/LLM features (MLflow, RAG, MCP).',
+    'Software engineer building multi-tenant, fault-tolerant platforms: hospital software live in 3+ hospitals for 5,000+ patients, a mail service used by 1,000+ people, and an exam system for 10,000+ students. I work across Java, Spring Boot, React, PostgreSQL and .NET, shipping on Docker, Azure and Google Cloud.',
   location: 'Chennai, India',
   email: 'karthikmahendran29@gmail.com',
   links: {
@@ -31,12 +31,6 @@ export const profile: Profile = {
     grade: 'CGPA 8.58/10',
     period: '2024 – 2028',
     location: 'Chennai, India',
-    coursework: [
-      'Object-Oriented Programming',
-      'Data Structures & Algorithms',
-      'Computer Networks',
-      'Database Systems',
-    ],
   },
 };
 
@@ -44,9 +38,9 @@ export const metrics: readonly Metric[] = [
   { id: 'hospitals', value: 3, suffix: '+', label: 'hospitals live' },
   { id: 'patients', value: 5000, suffix: '+', label: 'patients served' },
   { id: 'modules', value: 9, suffix: '', label: 'integrated modules' },
-  { id: 'endpoints', value: 143, suffix: '', label: 'REST endpoints' },
-  { id: 'tests', value: 218, suffix: '', label: 'automated tests' },
-  { id: 'leetcode', value: 300, suffix: '+', label: 'LeetCode problems' },
+  { id: 'sso', value: 8, suffix: '', label: 'apps on single sign-on' },
+  { id: 'students', value: 10000, suffix: '+', label: 'students on ExamGenius' },
+  { id: 'mail', value: 1000, suffix: '+', label: 'Jiffy Mail users' },
 ];
 
 export const hireMailto = `mailto:${profile.email}?subject=${encodeURIComponent(

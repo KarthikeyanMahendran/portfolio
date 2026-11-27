@@ -10,7 +10,7 @@ import '@/styles/globals.css';
 
 const title = `${profile.name} — Full-Stack Engineer`;
 const description =
-  'Backend & full-stack engineer building multi-tenant systems, event pipelines and AI tooling. Healthcare software live in 3+ hospitals for 5,000+ patients.';
+  'Full-stack engineer building multi-tenant platforms: hospital software live in 3+ hospitals for 5,000+ patients, plus mail and exam systems used by thousands.';
 
 export const metadata: Metadata = {
   // Origin only: Next adds the base path itself to generated image URLs.

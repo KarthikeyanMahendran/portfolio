@@ -2,7 +2,7 @@ import { achievements, certifications } from '@/content/achievements';
 import { experience } from '@/content/experience';
 import { profile } from '@/content/profile';
 import { projects } from '@/content/projects';
-import { clusters, practices, skills } from '@/content/skills';
+import { clusters, skills } from '@/content/skills';
 import { zenohosp } from '@/content/zenohosp';
 import { formatRange } from '@/lib/format';
 import styles from './RecruiterView.module.css';
@@ -107,12 +107,6 @@ export function RecruiterView() {
               </dd>
             </div>
           ))}
-          {Object.entries(practices).map(([group, items]) => (
-            <div key={group}>
-              <dt>{group}</dt>
-              <dd>{items.join(', ')}</dd>
-            </div>
-          ))}
         </dl>
       </section>
 
@@ -127,7 +121,6 @@ export function RecruiterView() {
               {profile.education.period} · {profile.education.grade}
             </p>
           </div>
-          <p className={styles.muted}>Coursework: {profile.education.coursework.join(', ')}</p>
         </article>
       </section>
 
